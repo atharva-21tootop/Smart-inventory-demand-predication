@@ -1,0 +1,366 @@
+{
+  "success": true,
+  "engine": "PaddleOCR-VL 1.6 (Local VLM)",
+  "page_count": 1,
+  "total_words": 248,
+  "total_lines": 17,
+  "pages": [
+    {
+      "page_number": 1,
+      "width": 707,
+      "height": 1000,
+      "word_count": 248,
+      "line_count": 17,
+      "markdown": "<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_67_94_119_145.jpg\" alt=\"Image\" width=\"7%\" /></div>\n\n\n## GSTIN :07BGUPD3647XXXX Sun-Shine Electronics Shop\n\nBest Battery & Electro-ries Retailer Delhi-08\n\n# S-50, 3rd\n\nnelhi-1358XX\n\nVOLTAS\n\nA TATA Enterprise\n\nSONY\n\n\n\n<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_431_120_476_136.jpg\" alt=\"Image\" width=\"6%\" /></div>\n\n\nSAMSUNG\n\nLUMINOUS\n\nPHILIPS\n\nLG\n\nHAVELLS\n\n\n\nCanon\n\n<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_601_144_629_164.jpg\" alt=\"Image\" width=\"3%\" /></div>\n\n\n\n<table border=1 style='margin: auto; word-wrap: break-word;'><tr><td colspan=\"4\">Billed To</td><td colspan=\"3\"># Inv. No. :</td><td colspan=\"2\">Inv-4</td></tr><tr><td colspan=\"4\">Name: Ankita Gupta</td><td colspan=\"3\">Inv. Date :</td><td colspan=\"2\">17-Dec-24</td></tr><tr><td colspan=\"4\">Address: Nr MT Complex New Delhi-173022</td><td colspan=\"3\">Payment Mode :</td><td colspan=\"2\">UPI</td></tr><tr><td colspan=\"4\">Delhi-07</td><td colspan=\"3\">Reverse Charge :</td><td colspan=\"2\">YES</td></tr><tr><td colspan=\"4\">07ASD025SDF</td><td colspan=\"3\">Buyer&#x27;s Order No :</td><td colspan=\"2\">B4589</td></tr><tr><td colspan=\"4\">Shipped To</td><td colspan=\"3\">Supplier&#x27;s Ref. :</td><td colspan=\"2\">S4589</td></tr><tr><td colspan=\"4\">Name: Ankita Gupta</td><td colspan=\"3\">Vehicle Number :</td><td colspan=\"2\">V4589</td></tr><tr><td colspan=\"4\">Address: Nr MT Complex New Delhi-173022</td><td colspan=\"3\">Delivery Date :</td><td colspan=\"2\"></td></tr><tr><td colspan=\"4\">State Delhi-07</td><td colspan=\"3\">Transport Details :</td><td colspan=\"2\"></td></tr><tr><td colspan=\"4\">GSTIN: 07ASD025SDF</td><td colspan=\"3\">Terms Of Delivery :</td><td colspan=\"2\"></td></tr><tr><td rowspan=\"2\">SN</td><td rowspan=\"2\">PRODUCT DISCRIPION</td><td rowspan=\"2\">HSN</td><td rowspan=\"2\">Qty.</td><td rowspan=\"2\">Rate</td><td rowspan=\"2\">Taxable</td><td colspan=\"2\">GST</td><td rowspan=\"2\">Total</td></tr><tr><td style='text-align: center; word-wrap: break-word;'>%</td><td style='text-align: center; word-wrap: break-word;'>Amt.</td></tr><tr><td style='text-align: center; word-wrap: break-word;'>1</td><td style='text-align: center; word-wrap: break-word;'>Televisions LED, Smart TVs / Serial No: 125689457899565</td><td style='text-align: center; word-wrap: break-word;'>4589</td><td style='text-align: center; word-wrap: break-word;'>1</td><td style='text-align: center; word-wrap: break-word;'>13000.00</td><td style='text-align: center; word-wrap: break-word;'>13000.00</td><td style='text-align: center; word-wrap: break-word;'>18%</td><td style='text-align: center; word-wrap: break-word;'>2340.00</td><td style='text-align: center; word-wrap: break-word;'>15,340.00</td></tr><tr><td style='text-align: center; word-wrap: break-word;'>2</td><td style='text-align: center; word-wrap: break-word;'>Wireless Bluetooth Portable Speaker</td><td style='text-align: center; word-wrap: break-word;'>2055</td><td style='text-align: center; word-wrap: break-word;'>2</td><td style='text-align: center; word-wrap: break-word;'>520.00</td><td style='text-align: center; word-wrap: break-word;'>1040.00</td><td style='text-align: center; word-wrap: break-word;'>18%</td><td style='text-align: center; word-wrap: break-word;'>187.20</td><td style='text-align: center; word-wrap: break-word;'>1,227.20</td></tr><tr><td style='text-align: center; word-wrap: break-word;'>3</td><td style='text-align: center; word-wrap: break-word;'>Smartwatches and Fitness Bands</td><td style='text-align: center; word-wrap: break-word;'>4589</td><td style='text-align: center; word-wrap: break-word;'>2</td><td style='text-align: center; word-wrap: break-word;'>190.00</td><td style='text-align: center; word-wrap: break-word;'>380.00</td><td style='text-align: center; word-wrap: break-word;'>12%</td><td style='text-align: center; word-wrap: break-word;'>45.60</td><td style='text-align: center; word-wrap: break-word;'>425.60</td></tr><tr><td style='text-align: center; word-wrap: break-word;'>4</td><td style='text-align: center; word-wrap: break-word;'>Washing Machines / Serial No: 1265689457899560</td><td style='text-align: center; word-wrap: break-word;'>1255</td><td style='text-align: center; word-wrap: break-word;'>1</td><td style='text-align: center; word-wrap: break-word;'>14000.00</td><td style='text-align: center; word-wrap: break-word;'>14000.00</td><td style='text-align: center; word-wrap: break-word;'>12%</td><td style='text-align: center; word-wrap: break-word;'>1680.00</td><td style='text-align: center; word-wrap: break-word;'>15,680.00</td></tr><tr><td style='text-align: center; word-wrap: break-word;'>5</td><td style='text-align: center; word-wrap: break-word;'>Exide Car Batteries</td><td style='text-align: center; word-wrap: break-word;'>1048</td><td style='text-align: center; word-wrap: break-word;'>1</td><td style='text-align: center; word-wrap: break-word;'>450.00</td><td style='text-align: center; word-wrap: break-word;'>450.00</td><td style='text-align: center; word-wrap: break-word;'>12%</td><td style='text-align: center; word-wrap: break-word;'>54.00</td><td style='text-align: center; word-wrap: break-word;'>504.00</td></tr><tr><td style='text-align: center; word-wrap: break-word;'>6</td><td style='text-align: center; word-wrap: break-word;'>Kent RO Water Purifier / Serial No: 1265689457899560</td><td style='text-align: center; word-wrap: break-word;'>7854</td><td style='text-align: center; word-wrap: break-word;'>1</td><td style='text-align: center; word-wrap: break-word;'>12000.00</td><td style='text-align: center; word-wrap: break-word;'>12000.00</td><td style='text-align: center; word-wrap: break-word;'>5%</td><td style='text-align: center; word-wrap: break-word;'>600.00</td><td style='text-align: center; word-wrap: break-word;'>12,600.00</td></tr><tr><td style='text-align: center; word-wrap: break-word;'>7</td><td style='text-align: center; word-wrap: break-word;'>Voltas Air Coolers</td><td style='text-align: center; word-wrap: break-word;'>7788</td><td style='text-align: center; word-wrap: break-word;'>1</td><td style='text-align: center; word-wrap: break-word;'>570.00</td><td style='text-align: center; word-wrap: break-word;'>570.00</td><td style='text-align: center; word-wrap: break-word;'>12%</td><td style='text-align: center; word-wrap: break-word;'>68.40</td><td style='text-align: center; word-wrap: break-word;'>638.40</td></tr><tr><td colspan=\"4\">Sub-Total:</td><td style='text-align: center; word-wrap: break-word;'>9</td><td colspan=\"2\">41440</td><td style='text-align: center; word-wrap: break-word;'>4975.20</td><td style='text-align: center; word-wrap: break-word;'>46415.20</td></tr><tr><td colspan=\"4\">Our Bank Details</td><td colspan=\"3\">SUMMERY</td><td colspan=\"2\">AMOUNT</td></tr><tr><td colspan=\"4\">Bank Name : STATE BANK OF INDIA</td><td colspan=\"3\">CGST Amt :</td><td colspan=\"2\">2,487.60</td></tr><tr><td colspan=\"4\">Branch : Delhi-42424</td><td colspan=\"3\">SGST Amt :</td><td colspan=\"2\">2,487.60</td></tr><tr><td colspan=\"4\">Account No : 20412XXXX06</td><td colspan=\"3\">IGST Amt :</td><td colspan=\"2\"></td></tr><tr><td colspan=\"4\">IFSC Code : SBIN003XXXX9</td><td colspan=\"3\">Freight Packing Charges :</td><td colspan=\"2\"></td></tr><tr><td colspan=\"4\">UPI ID : yourid@upi</td><td colspan=\"3\">Round off (+/-):</td><td colspan=\"2\">0.20</td></tr><tr><td colspan=\"4\">Invoice Total in Word</td><td colspan=\"3\">Total Amount :</td><td colspan=\"2\">46,415.00</td></tr><tr><td colspan=\"4\">Rupees FouritySix Thousand Four Hundred Fifteen Only</td><td colspan=\"3\"></td><td colspan=\"2\"></td></tr><tr><td colspan=\"4\">Declaration</td><td colspan=\"5\">For, Sun-Shine Electronics Shop</td></tr></table>\n\n1. Subject to Mehsana jurisdiction\n\n2. Terms & conditions are subject to our trade policy\n\n3. Our risk & responsibility ceases after the delivery of goods.\n\nE.&O.E.\n\n<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_378_856_442_914.jpg\" alt=\"Image\" width=\"9%\" /></div>\n\n\nAuthorised Signatory\n\n",
+      "blocks": [
+        {
+          "label": "header",
+          "content": "Tax Invoice",
+          "bbox": [
+            354,
+            64,
+            411,
+            77
+          ]
+        },
+        {
+          "label": "header",
+          "content": "ORIGINAL FOR RECIPIENT",
+          "bbox": [
+            563,
+            66,
+            657,
+            77
+          ]
+        },
+        {
+          "label": "paragraph_title",
+          "content": "GSTIN :07BGUPD3647XXXX\nSun-Shine Electronics Shop",
+          "bbox": [
+            127,
+            82,
+            349,
+            116
+          ]
+        },
+        {
+          "label": "text",
+          "content": "Best Battery & Electro-ries Retailer Delhi-08\n# S-50, 3rd\nnelhi-1358XX",
+          "bbox": [
+            128,
+            122,
+            393,
+            169
+          ]
+        },
+        {
+          "label": "text",
+          "content": "VOLTAS\nA TATA Enterprise\nSONY",
+          "bbox": [
+            485,
+            94,
+            526,
+            111
+          ]
+        },
+        {
+          "label": "text",
+          "content": "SAMSUNG",
+          "bbox": [
+            432,
+            147,
+            477,
+            161
+          ]
+        },
+        {
+          "label": "text",
+          "content": "LUMINOUS",
+          "bbox": [
+            592,
+            96,
+            639,
+            111
+          ]
+        },
+        {
+          "label": "text",
+          "content": "PHILIPS",
+          "bbox": [
+            485,
+            147,
+            530,
+            160
+          ]
+        },
+        {
+          "label": "text",
+          "content": "LG\nHAVELLS",
+          "bbox": [
+            563,
+            120,
+            584,
+            137
+          ]
+        },
+        {
+          "label": "text",
+          "content": "Canon",
+          "bbox": [
+            540,
+            147,
+            586,
+            162
+          ]
+        },
+        {
+          "label": "table",
+          "content": "<table><tr><td colspan=\"4\">Billed To</td><td colspan=\"3\"># Inv. No. :</td><td colspan=\"2\">Inv-4</td></tr><tr><td colspan=\"4\">Name: Ankita Gupta</td><td colspan=\"3\">Inv. Date :</td><td colspan=\"2\">17-Dec-24</td></tr><tr><td colspan=\"4\">Address: Nr MT Complex New Delhi-173022</td><td colspan=\"3\">Payment Mode :</td><td colspan=\"2\">UPI</td></tr><tr><td colspan=\"4\">Delhi-07</td><td colspan=\"3\">Reverse Charge :</td><td colspan=\"2\">YES</td></tr><tr><td colspan=\"4\">07ASD025SDF</td><td colspan=\"3\">Buyer&#x27;s Order No :</td><td colspan=\"2\">B4589</td></tr><tr><td colspan=\"4\">Shipped To</td><td colspan=\"3\">Supplier&#x27;s Ref. :</td><td colspan=\"2\">S4589</td></tr><tr><td colspan=\"4\">Name: Ankita Gupta</td><td colspan=\"3\">Vehicle Number :</td><td colspan=\"2\">V4589</td></tr><tr><td colspan=\"4\">Address: Nr MT Complex New Delhi-173022</td><td colspan=\"3\">Delivery Date :</td><td colspan=\"2\"></td></tr><tr><td colspan=\"4\">State Delhi-07</td><td colspan=\"3\">Transport Details :</td><td colspan=\"2\"></td></tr><tr><td colspan=\"4\">GSTIN: 07ASD025SDF</td><td colspan=\"3\">Terms Of Delivery :</td><td colspan=\"2\"></td></tr><tr><td rowspan=\"2\">SN</td><td rowspan=\"2\">PRODUCT DISCRIPION</td><td rowspan=\"2\">HSN</td><td rowspan=\"2\">Qty.</td><td rowspan=\"2\">Rate</td><td rowspan=\"2\">Taxable</td><td colspan=\"2\">GST</td><td rowspan=\"2\">Total</td></tr><tr><td>%</td><td>Amt.</td></tr><tr><td>1</td><td>Televisions LED, Smart TVs / Serial No: 125689457899565</td><td>4589</td><td>1</td><td>13000.00</td><td>13000.00</td><td>18%</td><td>2340.00</td><td>15,340.00</td></tr><tr><td>2</td><td>Wireless Bluetooth Portable Speaker</td><td>2055</td><td>2</td><td>520.00</td><td>1040.00</td><td>18%</td><td>187.20</td><td>1,227.20</td></tr><tr><td>3</td><td>Smartwatches and Fitness Bands</td><td>4589</td><td>2</td><td>190.00</td><td>380.00</td><td>12%</td><td>45.60</td><td>425.60</td></tr><tr><td>4</td><td>Washing Machines / Serial No: 1265689457899560</td><td>1255</td><td>1</td><td>14000.00</td><td>14000.00</td><td>12%</td><td>1680.00</td><td>15,680.00</td></tr><tr><td>5</td><td>Exide Car Batteries</td><td>1048</td><td>1</td><td>450.00</td><td>450.00</td><td>12%</td><td>54.00</td><td>504.00</td></tr><tr><td>6</td><td>Kent RO Water Purifier / Serial No: 1265689457899560</td><td>7854</td><td>1</td><td>12000.00</td><td>12000.00</td><td>5%</td><td>600.00</td><td>12,600.00</td></tr><tr><td>7</td><td>Voltas Air Coolers</td><td>7788</td><td>1</td><td>570.00</td><td>570.00</td><td>12%</td><td>68.40</td><td>638.40</td></tr><tr><td colspan=\"4\">Sub-Total:</td><td>9</td><td colspan=\"2\">41440</td><td>4975.20</td><td>46415.20</td></tr><tr><td colspan=\"4\">Our Bank Details</td><td colspan=\"3\">SUMMERY</td><td colspan=\"2\">AMOUNT</td></tr><tr><td colspan=\"4\">Bank Name : STATE BANK OF INDIA</td><td colspan=\"3\">CGST Amt :</td><td colspan=\"2\">2,487.60</td></tr><tr><td colspan=\"4\">Branch : Delhi-42424</td><td colspan=\"3\">SGST Amt :</td><td colspan=\"2\">2,487.60</td></tr><tr><td colspan=\"4\">Account No : 20412XXXX06</td><td colspan=\"3\">IGST Amt :</td><td colspan=\"2\"></td></tr><tr><td colspan=\"4\">IFSC Code : SBIN003XXXX9</td><td colspan=\"3\">Freight Packing Charges :</td><td colspan=\"2\"></td></tr><tr><td colspan=\"4\">UPI ID : yourid@upi</td><td colspan=\"3\">Round off (+/-):</td><td colspan=\"2\">0.20</td></tr><tr><td colspan=\"4\">Invoice Total in Word</td><td colspan=\"3\">Total Amount :</td><td colspan=\"2\">46,415.00</td></tr><tr><td colspan=\"4\">Rupees FouritySix Thousand Four Hundred Fifteen Only</td><td colspan=\"3\"></td><td colspan=\"2\"></td></tr><tr><td colspan=\"4\">Declaration</td><td colspan=\"5\">For, Sun-Shine Electronics Shop</td></tr></table>",
+          "bbox": [
+            46,
+            171,
+            661,
+            854
+          ]
+        },
+        {
+          "label": "text",
+          "content": "1. Subject to Mehsana jurisdiction",
+          "bbox": [
+            56,
+            858,
+            184,
+            871
+          ]
+        },
+        {
+          "label": "text",
+          "content": "2. Terms & conditions are subject to our trade policy",
+          "bbox": [
+            56,
+            872,
+            251,
+            886
+          ]
+        },
+        {
+          "label": "text",
+          "content": "3. Our risk & responsibility ceases after the delivery of goods.",
+          "bbox": [
+            57,
+            886,
+            281,
+            900
+          ]
+        },
+        {
+          "label": "text",
+          "content": "E.&O.E.",
+          "bbox": [
+            57,
+            904,
+            95,
+            917
+          ]
+        },
+        {
+          "label": "text",
+          "content": "Authorised Signatory",
+          "bbox": [
+            559,
+            904,
+            648,
+            918
+          ]
+        },
+        {
+          "label": "footer",
+          "content": "Thank You For Business With US!",
+          "bbox": [
+            283,
+            920,
+            423,
+            932
+          ]
+        }
+      ],
+      "items_count": 7
+    }
+  ],
+  "raw_text": "Tax Invoice\nORIGINAL FOR RECIPIENT\nGSTIN :07BGUPD3647XXXX\nSun-Shine Electronics Shop\nBest Battery & Electro-ries Retailer Delhi-08\n# S-50, 3rd\nnelhi-1358XX\nVOLTAS\nA TATA Enterprise\nSONY\nSAMSUNG\nLUMINOUS\nPHILIPS\nLG\nHAVELLS\nCanon\n<table><tr><td colspan=\"4\">Billed To</td><td colspan=\"3\"># Inv. No. :</td><td colspan=\"2\">Inv-4</td></tr><tr><td colspan=\"4\">Name: Ankita Gupta</td><td colspan=\"3\">Inv. Date :</td><td colspan=\"2\">17-Dec-24</td></tr><tr><td colspan=\"4\">Address: Nr MT Complex New Delhi-173022</td><td colspan=\"3\">Payment Mode :</td><td colspan=\"2\">UPI</td></tr><tr><td colspan=\"4\">Delhi-07</td><td colspan=\"3\">Reverse Charge :</td><td colspan=\"2\">YES</td></tr><tr><td colspan=\"4\">07ASD025SDF</td><td colspan=\"3\">Buyer&#x27;s Order No :</td><td colspan=\"2\">B4589</td></tr><tr><td colspan=\"4\">Shipped To</td><td colspan=\"3\">Supplier&#x27;s Ref. :</td><td colspan=\"2\">S4589</td></tr><tr><td colspan=\"4\">Name: Ankita Gupta</td><td colspan=\"3\">Vehicle Number :</td><td colspan=\"2\">V4589</td></tr><tr><td colspan=\"4\">Address: Nr MT Complex New Delhi-173022</td><td colspan=\"3\">Delivery Date :</td><td colspan=\"2\"></td></tr><tr><td colspan=\"4\">State Delhi-07</td><td colspan=\"3\">Transport Details :</td><td colspan=\"2\"></td></tr><tr><td colspan=\"4\">GSTIN: 07ASD025SDF</td><td colspan=\"3\">Terms Of Delivery :</td><td colspan=\"2\"></td></tr><tr><td rowspan=\"2\">SN</td><td rowspan=\"2\">PRODUCT DISCRIPION</td><td rowspan=\"2\">HSN</td><td rowspan=\"2\">Qty.</td><td rowspan=\"2\">Rate</td><td rowspan=\"2\">Taxable</td><td colspan=\"2\">GST</td><td rowspan=\"2\">Total</td></tr><tr><td>%</td><td>Amt.</td></tr><tr><td>1</td><td>Televisions LED, Smart TVs / Serial No: 125689457899565</td><td>4589</td><td>1</td><td>13000.00</td><td>13000.00</td><td>18%</td><td>2340.00</td><td>15,340.00</td></tr><tr><td>2</td><td>Wireless Bluetooth Portable Speaker</td><td>2055</td><td>2</td><td>520.00</td><td>1040.00</td><td>18%</td><td>187.20</td><td>1,227.20</td></tr><tr><td>3</td><td>Smartwatches and Fitness Bands</td><td>4589</td><td>2</td><td>190.00</td><td>380.00</td><td>12%</td><td>45.60</td><td>425.60</td></tr><tr><td>4</td><td>Washing Machines / Serial No: 1265689457899560</td><td>1255</td><td>1</td><td>14000.00</td><td>14000.00</td><td>12%</td><td>1680.00</td><td>15,680.00</td></tr><tr><td>5</td><td>Exide Car Batteries</td><td>1048</td><td>1</td><td>450.00</td><td>450.00</td><td>12%</td><td>54.00</td><td>504.00</td></tr><tr><td>6</td><td>Kent RO Water Purifier / Serial No: 1265689457899560</td><td>7854</td><td>1</td><td>12000.00</td><td>12000.00</td><td>5%</td><td>600.00</td><td>12,600.00</td></tr><tr><td>7</td><td>Voltas Air Coolers</td><td>7788</td><td>1</td><td>570.00</td><td>570.00</td><td>12%</td><td>68.40</td><td>638.40</td></tr><tr><td colspan=\"4\">Sub-Total:</td><td>9</td><td colspan=\"2\">41440</td><td>4975.20</td><td>46415.20</td></tr><tr><td colspan=\"4\">Our Bank Details</td><td colspan=\"3\">SUMMERY</td><td colspan=\"2\">AMOUNT</td></tr><tr><td colspan=\"4\">Bank Name : STATE BANK OF INDIA</td><td colspan=\"3\">CGST Amt :</td><td colspan=\"2\">2,487.60</td></tr><tr><td colspan=\"4\">Branch : Delhi-42424</td><td colspan=\"3\">SGST Amt :</td><td colspan=\"2\">2,487.60</td></tr><tr><td colspan=\"4\">Account No : 20412XXXX06</td><td colspan=\"3\">IGST Amt :</td><td colspan=\"2\"></td></tr><tr><td colspan=\"4\">IFSC Code : SBIN003XXXX9</td><td colspan=\"3\">Freight Packing Charges :</td><td colspan=\"2\"></td></tr><tr><td colspan=\"4\">UPI ID : yourid@upi</td><td colspan=\"3\">Round off (+/-):</td><td colspan=\"2\">0.20</td></tr><tr><td colspan=\"4\">Invoice Total in Word</td><td colspan=\"3\">Total Amount :</td><td colspan=\"2\">46,415.00</td></tr><tr><td colspan=\"4\">Rupees FouritySix Thousand Four Hundred Fifteen Only</td><td colspan=\"3\"></td><td colspan=\"2\"></td></tr><tr><td colspan=\"4\">Declaration</td><td colspan=\"5\">For, Sun-Shine Electronics Shop</td></tr></table>\n1. Subject to Mehsana jurisdiction\n2. Terms & conditions are subject to our trade policy\n3. Our risk & responsibility ceases after the delivery of goods.\nE.&O.E.\nAuthorised Signatory\nThank You For Business With US!",
+  "lines": [
+    "Tax Invoice",
+    "ORIGINAL FOR RECIPIENT",
+    "GSTIN :07BGUPD3647XXXX\nSun-Shine Electronics Shop",
+    "Best Battery & Electro-ries Retailer Delhi-08\n# S-50, 3rd\nnelhi-1358XX",
+    "VOLTAS\nA TATA Enterprise\nSONY",
+    "SAMSUNG",
+    "LUMINOUS",
+    "PHILIPS",
+    "LG\nHAVELLS",
+    "Canon",
+    "<table><tr><td colspan=\"4\">Billed To</td><td colspan=\"3\"># Inv. No. :</td><td colspan=\"2\">Inv-4</td></tr><tr><td colspan=\"4\">Name: Ankita Gupta</td><td colspan=\"3\">Inv. Date :</td><td colspan=\"2\">17-Dec-24</td></tr><tr><td colspan=\"4\">Address: Nr MT Complex New Delhi-173022</td><td colspan=\"3\">Payment Mode :</td><td colspan=\"2\">UPI</td></tr><tr><td colspan=\"4\">Delhi-07</td><td colspan=\"3\">Reverse Charge :</td><td colspan=\"2\">YES</td></tr><tr><td colspan=\"4\">07ASD025SDF</td><td colspan=\"3\">Buyer&#x27;s Order No :</td><td colspan=\"2\">B4589</td></tr><tr><td colspan=\"4\">Shipped To</td><td colspan=\"3\">Supplier&#x27;s Ref. :</td><td colspan=\"2\">S4589</td></tr><tr><td colspan=\"4\">Name: Ankita Gupta</td><td colspan=\"3\">Vehicle Number :</td><td colspan=\"2\">V4589</td></tr><tr><td colspan=\"4\">Address: Nr MT Complex New Delhi-173022</td><td colspan=\"3\">Delivery Date :</td><td colspan=\"2\"></td></tr><tr><td colspan=\"4\">State Delhi-07</td><td colspan=\"3\">Transport Details :</td><td colspan=\"2\"></td></tr><tr><td colspan=\"4\">GSTIN: 07ASD025SDF</td><td colspan=\"3\">Terms Of Delivery :</td><td colspan=\"2\"></td></tr><tr><td rowspan=\"2\">SN</td><td rowspan=\"2\">PRODUCT DISCRIPION</td><td rowspan=\"2\">HSN</td><td rowspan=\"2\">Qty.</td><td rowspan=\"2\">Rate</td><td rowspan=\"2\">Taxable</td><td colspan=\"2\">GST</td><td rowspan=\"2\">Total</td></tr><tr><td>%</td><td>Amt.</td></tr><tr><td>1</td><td>Televisions LED, Smart TVs / Serial No: 125689457899565</td><td>4589</td><td>1</td><td>13000.00</td><td>13000.00</td><td>18%</td><td>2340.00</td><td>15,340.00</td></tr><tr><td>2</td><td>Wireless Bluetooth Portable Speaker</td><td>2055</td><td>2</td><td>520.00</td><td>1040.00</td><td>18%</td><td>187.20</td><td>1,227.20</td></tr><tr><td>3</td><td>Smartwatches and Fitness Bands</td><td>4589</td><td>2</td><td>190.00</td><td>380.00</td><td>12%</td><td>45.60</td><td>425.60</td></tr><tr><td>4</td><td>Washing Machines / Serial No: 1265689457899560</td><td>1255</td><td>1</td><td>14000.00</td><td>14000.00</td><td>12%</td><td>1680.00</td><td>15,680.00</td></tr><tr><td>5</td><td>Exide Car Batteries</td><td>1048</td><td>1</td><td>450.00</td><td>450.00</td><td>12%</td><td>54.00</td><td>504.00</td></tr><tr><td>6</td><td>Kent RO Water Purifier / Serial No: 1265689457899560</td><td>7854</td><td>1</td><td>12000.00</td><td>12000.00</td><td>5%</td><td>600.00</td><td>12,600.00</td></tr><tr><td>7</td><td>Voltas Air Coolers</td><td>7788</td><td>1</td><td>570.00</td><td>570.00</td><td>12%</td><td>68.40</td><td>638.40</td></tr><tr><td colspan=\"4\">Sub-Total:</td><td>9</td><td colspan=\"2\">41440</td><td>4975.20</td><td>46415.20</td></tr><tr><td colspan=\"4\">Our Bank Details</td><td colspan=\"3\">SUMMERY</td><td colspan=\"2\">AMOUNT</td></tr><tr><td colspan=\"4\">Bank Name : STATE BANK OF INDIA</td><td colspan=\"3\">CGST Amt :</td><td colspan=\"2\">2,487.60</td></tr><tr><td colspan=\"4\">Branch : Delhi-42424</td><td colspan=\"3\">SGST Amt :</td><td colspan=\"2\">2,487.60</td></tr><tr><td colspan=\"4\">Account No : 20412XXXX06</td><td colspan=\"3\">IGST Amt :</td><td colspan=\"2\"></td></tr><tr><td colspan=\"4\">IFSC Code : SBIN003XXXX9</td><td colspan=\"3\">Freight Packing Charges :</td><td colspan=\"2\"></td></tr><tr><td colspan=\"4\">UPI ID : yourid@upi</td><td colspan=\"3\">Round off (+/-):</td><td colspan=\"2\">0.20</td></tr><tr><td colspan=\"4\">Invoice Total in Word</td><td colspan=\"3\">Total Amount :</td><td colspan=\"2\">46,415.00</td></tr><tr><td colspan=\"4\">Rupees FouritySix Thousand Four Hundred Fifteen Only</td><td colspan=\"3\"></td><td colspan=\"2\"></td></tr><tr><td colspan=\"4\">Declaration</td><td colspan=\"5\">For, Sun-Shine Electronics Shop</td></tr></table>",
+    "1. Subject to Mehsana jurisdiction",
+    "2. Terms & conditions are subject to our trade policy",
+    "3. Our risk & responsibility ceases after the delivery of goods.",
+    "E.&O.E.",
+    "Authorised Signatory",
+    "Thank You For Business With US!"
+  ],
+  "layout_lines": [
+    "Tax Invoice",
+    "ORIGINAL FOR RECIPIENT",
+    "GSTIN :07BGUPD3647XXXX\nSun-Shine Electronics Shop",
+    "Best Battery & Electro-ries Retailer Delhi-08\n# S-50, 3rd\nnelhi-1358XX",
+    "VOLTAS\nA TATA Enterprise\nSONY",
+    "SAMSUNG",
+    "LUMINOUS",
+    "PHILIPS",
+    "LG\nHAVELLS",
+    "Canon",
+    "<table><tr><td colspan=\"4\">Billed To</td><td colspan=\"3\"># Inv. No. :</td><td colspan=\"2\">Inv-4</td></tr><tr><td colspan=\"4\">Name: Ankita Gupta</td><td colspan=\"3\">Inv. Date :</td><td colspan=\"2\">17-Dec-24</td></tr><tr><td colspan=\"4\">Address: Nr MT Complex New Delhi-173022</td><td colspan=\"3\">Payment Mode :</td><td colspan=\"2\">UPI</td></tr><tr><td colspan=\"4\">Delhi-07</td><td colspan=\"3\">Reverse Charge :</td><td colspan=\"2\">YES</td></tr><tr><td colspan=\"4\">07ASD025SDF</td><td colspan=\"3\">Buyer&#x27;s Order No :</td><td colspan=\"2\">B4589</td></tr><tr><td colspan=\"4\">Shipped To</td><td colspan=\"3\">Supplier&#x27;s Ref. :</td><td colspan=\"2\">S4589</td></tr><tr><td colspan=\"4\">Name: Ankita Gupta</td><td colspan=\"3\">Vehicle Number :</td><td colspan=\"2\">V4589</td></tr><tr><td colspan=\"4\">Address: Nr MT Complex New Delhi-173022</td><td colspan=\"3\">Delivery Date :</td><td colspan=\"2\"></td></tr><tr><td colspan=\"4\">State Delhi-07</td><td colspan=\"3\">Transport Details :</td><td colspan=\"2\"></td></tr><tr><td colspan=\"4\">GSTIN: 07ASD025SDF</td><td colspan=\"3\">Terms Of Delivery :</td><td colspan=\"2\"></td></tr><tr><td rowspan=\"2\">SN</td><td rowspan=\"2\">PRODUCT DISCRIPION</td><td rowspan=\"2\">HSN</td><td rowspan=\"2\">Qty.</td><td rowspan=\"2\">Rate</td><td rowspan=\"2\">Taxable</td><td colspan=\"2\">GST</td><td rowspan=\"2\">Total</td></tr><tr><td>%</td><td>Amt.</td></tr><tr><td>1</td><td>Televisions LED, Smart TVs / Serial No: 125689457899565</td><td>4589</td><td>1</td><td>13000.00</td><td>13000.00</td><td>18%</td><td>2340.00</td><td>15,340.00</td></tr><tr><td>2</td><td>Wireless Bluetooth Portable Speaker</td><td>2055</td><td>2</td><td>520.00</td><td>1040.00</td><td>18%</td><td>187.20</td><td>1,227.20</td></tr><tr><td>3</td><td>Smartwatches and Fitness Bands</td><td>4589</td><td>2</td><td>190.00</td><td>380.00</td><td>12%</td><td>45.60</td><td>425.60</td></tr><tr><td>4</td><td>Washing Machines / Serial No: 1265689457899560</td><td>1255</td><td>1</td><td>14000.00</td><td>14000.00</td><td>12%</td><td>1680.00</td><td>15,680.00</td></tr><tr><td>5</td><td>Exide Car Batteries</td><td>1048</td><td>1</td><td>450.00</td><td>450.00</td><td>12%</td><td>54.00</td><td>504.00</td></tr><tr><td>6</td><td>Kent RO Water Purifier / Serial No: 1265689457899560</td><td>7854</td><td>1</td><td>12000.00</td><td>12000.00</td><td>5%</td><td>600.00</td><td>12,600.00</td></tr><tr><td>7</td><td>Voltas Air Coolers</td><td>7788</td><td>1</td><td>570.00</td><td>570.00</td><td>12%</td><td>68.40</td><td>638.40</td></tr><tr><td colspan=\"4\">Sub-Total:</td><td>9</td><td colspan=\"2\">41440</td><td>4975.20</td><td>46415.20</td></tr><tr><td colspan=\"4\">Our Bank Details</td><td colspan=\"3\">SUMMERY</td><td colspan=\"2\">AMOUNT</td></tr><tr><td colspan=\"4\">Bank Name : STATE BANK OF INDIA</td><td colspan=\"3\">CGST Amt :</td><td colspan=\"2\">2,487.60</td></tr><tr><td colspan=\"4\">Branch : Delhi-42424</td><td colspan=\"3\">SGST Amt :</td><td colspan=\"2\">2,487.60</td></tr><tr><td colspan=\"4\">Account No : 20412XXXX06</td><td colspan=\"3\">IGST Amt :</td><td colspan=\"2\"></td></tr><tr><td colspan=\"4\">IFSC Code : SBIN003XXXX9</td><td colspan=\"3\">Freight Packing Charges :</td><td colspan=\"2\"></td></tr><tr><td colspan=\"4\">UPI ID : yourid@upi</td><td colspan=\"3\">Round off (+/-):</td><td colspan=\"2\">0.20</td></tr><tr><td colspan=\"4\">Invoice Total in Word</td><td colspan=\"3\">Total Amount :</td><td colspan=\"2\">46,415.00</td></tr><tr><td colspan=\"4\">Rupees FouritySix Thousand Four Hundred Fifteen Only</td><td colspan=\"3\"></td><td colspan=\"2\"></td></tr><tr><td colspan=\"4\">Declaration</td><td colspan=\"5\">For, Sun-Shine Electronics Shop</td></tr></table>",
+    "1. Subject to Mehsana jurisdiction",
+    "2. Terms & conditions are subject to our trade policy",
+    "3. Our risk & responsibility ceases after the delivery of goods.",
+    "E.&O.E.",
+    "Authorised Signatory",
+    "Thank You For Business With US!"
+  ],
+  "markdown": "# Page 1\n\n<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_67_94_119_145.jpg\" alt=\"Image\" width=\"7%\" /></div>\n\n\n## GSTIN :07BGUPD3647XXXX Sun-Shine Electronics Shop\n\nBest Battery & Electro-ries Retailer Delhi-08\n\n# S-50, 3rd\n\nnelhi-1358XX\n\nVOLTAS\n\nA TATA Enterprise\n\nSONY\n\n\n\n<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_431_120_476_136.jpg\" alt=\"Image\" width=\"6%\" /></div>\n\n\nSAMSUNG\n\nLUMINOUS\n\nPHILIPS\n\nLG\n\nHAVELLS\n\n\n\nCanon\n\n<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_601_144_629_164.jpg\" alt=\"Image\" width=\"3%\" /></div>\n\n\n\n<table border=1 style='margin: auto; word-wrap: break-word;'><tr><td colspan=\"4\">Billed To</td><td colspan=\"3\"># Inv. No. :</td><td colspan=\"2\">Inv-4</td></tr><tr><td colspan=\"4\">Name: Ankita Gupta</td><td colspan=\"3\">Inv. Date :</td><td colspan=\"2\">17-Dec-24</td></tr><tr><td colspan=\"4\">Address: Nr MT Complex New Delhi-173022</td><td colspan=\"3\">Payment Mode :</td><td colspan=\"2\">UPI</td></tr><tr><td colspan=\"4\">Delhi-07</td><td colspan=\"3\">Reverse Charge :</td><td colspan=\"2\">YES</td></tr><tr><td colspan=\"4\">07ASD025SDF</td><td colspan=\"3\">Buyer&#x27;s Order No :</td><td colspan=\"2\">B4589</td></tr><tr><td colspan=\"4\">Shipped To</td><td colspan=\"3\">Supplier&#x27;s Ref. :</td><td colspan=\"2\">S4589</td></tr><tr><td colspan=\"4\">Name: Ankita Gupta</td><td colspan=\"3\">Vehicle Number :</td><td colspan=\"2\">V4589</td></tr><tr><td colspan=\"4\">Address: Nr MT Complex New Delhi-173022</td><td colspan=\"3\">Delivery Date :</td><td colspan=\"2\"></td></tr><tr><td colspan=\"4\">State Delhi-07</td><td colspan=\"3\">Transport Details :</td><td colspan=\"2\"></td></tr><tr><td colspan=\"4\">GSTIN: 07ASD025SDF</td><td colspan=\"3\">Terms Of Delivery :</td><td colspan=\"2\"></td></tr><tr><td rowspan=\"2\">SN</td><td rowspan=\"2\">PRODUCT DISCRIPION</td><td rowspan=\"2\">HSN</td><td rowspan=\"2\">Qty.</td><td rowspan=\"2\">Rate</td><td rowspan=\"2\">Taxable</td><td colspan=\"2\">GST</td><td rowspan=\"2\">Total</td></tr><tr><td style='text-align: center; word-wrap: break-word;'>%</td><td style='text-align: center; word-wrap: break-word;'>Amt.</td></tr><tr><td style='text-align: center; word-wrap: break-word;'>1</td><td style='text-align: center; word-wrap: break-word;'>Televisions LED, Smart TVs / Serial No: 125689457899565</td><td style='text-align: center; word-wrap: break-word;'>4589</td><td style='text-align: center; word-wrap: break-word;'>1</td><td style='text-align: center; word-wrap: break-word;'>13000.00</td><td style='text-align: center; word-wrap: break-word;'>13000.00</td><td style='text-align: center; word-wrap: break-word;'>18%</td><td style='text-align: center; word-wrap: break-word;'>2340.00</td><td style='text-align: center; word-wrap: break-word;'>15,340.00</td></tr><tr><td style='text-align: center; word-wrap: break-word;'>2</td><td style='text-align: center; word-wrap: break-word;'>Wireless Bluetooth Portable Speaker</td><td style='text-align: center; word-wrap: break-word;'>2055</td><td style='text-align: center; word-wrap: break-word;'>2</td><td style='text-align: center; word-wrap: break-word;'>520.00</td><td style='text-align: center; word-wrap: break-word;'>1040.00</td><td style='text-align: center; word-wrap: break-word;'>18%</td><td style='text-align: center; word-wrap: break-word;'>187.20</td><td style='text-align: center; word-wrap: break-word;'>1,227.20</td></tr><tr><td style='text-align: center; word-wrap: break-word;'>3</td><td style='text-align: center; word-wrap: break-word;'>Smartwatches and Fitness Bands</td><td style='text-align: center; word-wrap: break-word;'>4589</td><td style='text-align: center; word-wrap: break-word;'>2</td><td style='text-align: center; word-wrap: break-word;'>190.00</td><td style='text-align: center; word-wrap: break-word;'>380.00</td><td style='text-align: center; word-wrap: break-word;'>12%</td><td style='text-align: center; word-wrap: break-word;'>45.60</td><td style='text-align: center; word-wrap: break-word;'>425.60</td></tr><tr><td style='text-align: center; word-wrap: break-word;'>4</td><td style='text-align: center; word-wrap: break-word;'>Washing Machines / Serial No: 1265689457899560</td><td style='text-align: center; word-wrap: break-word;'>1255</td><td style='text-align: center; word-wrap: break-word;'>1</td><td style='text-align: center; word-wrap: break-word;'>14000.00</td><td style='text-align: center; word-wrap: break-word;'>14000.00</td><td style='text-align: center; word-wrap: break-word;'>12%</td><td style='text-align: center; word-wrap: break-word;'>1680.00</td><td style='text-align: center; word-wrap: break-word;'>15,680.00</td></tr><tr><td style='text-align: center; word-wrap: break-word;'>5</td><td style='text-align: center; word-wrap: break-word;'>Exide Car Batteries</td><td style='text-align: center; word-wrap: break-word;'>1048</td><td style='text-align: center; word-wrap: break-word;'>1</td><td style='text-align: center; word-wrap: break-word;'>450.00</td><td style='text-align: center; word-wrap: break-word;'>450.00</td><td style='text-align: center; word-wrap: break-word;'>12%</td><td style='text-align: center; word-wrap: break-word;'>54.00</td><td style='text-align: center; word-wrap: break-word;'>504.00</td></tr><tr><td style='text-align: center; word-wrap: break-word;'>6</td><td style='text-align: center; word-wrap: break-word;'>Kent RO Water Purifier / Serial No: 1265689457899560</td><td style='text-align: center; word-wrap: break-word;'>7854</td><td style='text-align: center; word-wrap: break-word;'>1</td><td style='text-align: center; word-wrap: break-word;'>12000.00</td><td style='text-align: center; word-wrap: break-word;'>12000.00</td><td style='text-align: center; word-wrap: break-word;'>5%</td><td style='text-align: center; word-wrap: break-word;'>600.00</td><td style='text-align: center; word-wrap: break-word;'>12,600.00</td></tr><tr><td style='text-align: center; word-wrap: break-word;'>7</td><td style='text-align: center; word-wrap: break-word;'>Voltas Air Coolers</td><td style='text-align: center; word-wrap: break-word;'>7788</td><td style='text-align: center; word-wrap: break-word;'>1</td><td style='text-align: center; word-wrap: break-word;'>570.00</td><td style='text-align: center; word-wrap: break-word;'>570.00</td><td style='text-align: center; word-wrap: break-word;'>12%</td><td style='text-align: center; word-wrap: break-word;'>68.40</td><td style='text-align: center; word-wrap: break-word;'>638.40</td></tr><tr><td colspan=\"4\">Sub-Total:</td><td style='text-align: center; word-wrap: break-word;'>9</td><td colspan=\"2\">41440</td><td style='text-align: center; word-wrap: break-word;'>4975.20</td><td style='text-align: center; word-wrap: break-word;'>46415.20</td></tr><tr><td colspan=\"4\">Our Bank Details</td><td colspan=\"3\">SUMMERY</td><td colspan=\"2\">AMOUNT</td></tr><tr><td colspan=\"4\">Bank Name : STATE BANK OF INDIA</td><td colspan=\"3\">CGST Amt :</td><td colspan=\"2\">2,487.60</td></tr><tr><td colspan=\"4\">Branch : Delhi-42424</td><td colspan=\"3\">SGST Amt :</td><td colspan=\"2\">2,487.60</td></tr><tr><td colspan=\"4\">Account No : 20412XXXX06</td><td colspan=\"3\">IGST Amt :</td><td colspan=\"2\"></td></tr><tr><td colspan=\"4\">IFSC Code : SBIN003XXXX9</td><td colspan=\"3\">Freight Packing Charges :</td><td colspan=\"2\"></td></tr><tr><td colspan=\"4\">UPI ID : yourid@upi</td><td colspan=\"3\">Round off (+/-):</td><td colspan=\"2\">0.20</td></tr><tr><td colspan=\"4\">Invoice Total in Word</td><td colspan=\"3\">Total Amount :</td><td colspan=\"2\">46,415.00</td></tr><tr><td colspan=\"4\">Rupees FouritySix Thousand Four Hundred Fifteen Only</td><td colspan=\"3\"></td><td colspan=\"2\"></td></tr><tr><td colspan=\"4\">Declaration</td><td colspan=\"5\">For, Sun-Shine Electronics Shop</td></tr></table>\n\n1. Subject to Mehsana jurisdiction\n\n2. Terms & conditions are subject to our trade policy\n\n3. Our risk & responsibility ceases after the delivery of goods.\n\nE.&O.E.\n\n<div style=\"text-align: center;\"><img src=\"imgs/img_in_image_box_378_856_442_914.jpg\" alt=\"Image\" width=\"9%\" /></div>\n\n\nAuthorised Signatory\n\n",
+  "metadata": {
+    "invoice_number": "Inv-4",
+    "invoice_date": "17-Dec-24",
+    "due_date": null,
+    "seller_name": "Sun-Shine Electronics Shop",
+    "buyer_name": "Ankita Gupta",
+    "seller_tax_id": null,
+    "buyer_tax_id": null,
+    "seller_gstin": "07BGUPD3647XXXX",
+    "buyer_gstin": "07ASD025SDF",
+    "currency": "INR",
+    "payment_mode": "UPI",
+    "uncertain_fields": []
+  },
+  "summary": {
+    "subtotal": 41440.0,
+    "taxable_value": 41440.0,
+    "total_tax": 4975.2,
+    "grand_total": 46415.0,
+    "cgst_amount": 2487.6,
+    "bank_name": "STATE BANK OF INDIA",
+    "sgst_amount": 2487.6,
+    "bank_account_no": "20412XXXX06",
+    "bank_ifsc": "SBIN003XXXX9",
+    "round_off": 0.2,
+    "recognized_round_off": 0.2,
+    "round_off_sign_source": "ambiguous_label",
+    "round_off_label": "Round off (+/-):",
+    "derived_round_off": -0.2
+  },
+  "line_items": [
+    {
+      "item_num": 1,
+      "description": "Televisions LED, Smart TVs / Serial No: 125689457899565",
+      "hsn_sac": "4589",
+      "quantity": 1.0,
+      "unit": "each",
+      "unit_price": 13000.0,
+      "taxable_amount": 13000.0,
+      "tax_rate": "18%",
+      "tax_amount": 2340.0,
+      "total": 15340.0,
+      "page": 1
+    },
+    {
+      "item_num": 2,
+      "description": "Wireless Bluetooth Portable Speaker",
+      "hsn_sac": "2055",
+      "quantity": 2.0,
+      "unit": "each",
+      "unit_price": 520.0,
+      "taxable_amount": 1040.0,
+      "tax_rate": "18%",
+      "tax_amount": 187.2,
+      "total": 1227.2,
+      "page": 1
+    },
+    {
+      "item_num": 3,
+      "description": "Smartwatches and Fitness Bands",
+      "hsn_sac": "4589",
+      "quantity": 2.0,
+      "unit": "each",
+      "unit_price": 190.0,
+      "taxable_amount": 380.0,
+      "tax_rate": "12%",
+      "tax_amount": 45.6,
+      "total": 425.6,
+      "page": 1
+    },
+    {
+      "item_num": 4,
+      "description": "Washing Machines / Serial No: 1265689457899560",
+      "hsn_sac": "1255",
+      "quantity": 1.0,
+      "unit": "each",
+      "unit_price": 14000.0,
+      "taxable_amount": 14000.0,
+      "tax_rate": "12%",
+      "tax_amount": 1680.0,
+      "total": 15680.0,
+      "page": 1
+    },
+    {
+      "item_num": 5,
+      "description": "Exide Car Batteries",
+      "hsn_sac": "1048",
+      "quantity": 1.0,
+      "unit": "each",
+      "unit_price": 450.0,
+      "taxable_amount": 450.0,
+      "tax_rate": "12%",
+      "tax_amount": 54.0,
+      "total": 504.0,
+      "page": 1
+    },
+    {
+      "item_num": 6,
+      "description": "Kent RO Water Purifier / Serial No: 1265689457899560",
+      "hsn_sac": "7854",
+      "quantity": 1.0,
+      "unit": "each",
+      "unit_price": 12000.0,
+      "taxable_amount": 12000.0,
+      "tax_rate": "5%",
+      "tax_amount": 600.0,
+      "total": 12600.0,
+      "page": 1
+    },
+    {
+      "item_num": 7,
+      "description": "Voltas Air Coolers",
+      "hsn_sac": "7788",
+      "quantity": 1.0,
+      "unit": "each",
+      "unit_price": 570.0,
+      "taxable_amount": 570.0,
+      "tax_rate": "12%",
+      "tax_amount": 68.4,
+      "total": 638.4,
+      "page": 1
+    }
+  ],
+  "reconciliation": {
+    "status": "Reconciled with Round-Off",
+    "discrepancy_amount": -0.2,
+    "derived_adjustment": -0.2,
+    "recognized_round_off": 0.2,
+    "round_off_sign_source": "ambiguous_label",
+    "sum_line_taxable": 41440.0,
+    "sum_line_total": 46415.2,
+    "notes": [
+      "Line item sum (46,415.20) reconciles with printed total (46,415.00) via mathematically derived round-off adjustment (-0.20). Printed round-off magnitude: 0.20 (Ambiguous sign in print: (+/-))."
+    ]
+  },
+  "error": null
+}
