@@ -3,9 +3,28 @@ import sys
 import pandas as pd
 from database.db_connection import get_connection
 import decimal
+import psycopg
+import re
+import sqlite3
+import time
+import threading
+from database.local_data import load_local_tables, dataset_path
+
+_LOCAL_FALLBACK = False
+_DB_RETRY_AFTER = 0.0
+_LOCAL_SQLITE = None
+_LOCAL_SQLITE_LOCK = threading.RLock()
 
 def run_query(query, params=None):
-    conn = get_connection()
+    global _LOCAL_FALLBACK, _DB_RETRY_AFTER
+    if _LOCAL_FALLBACK and time.monotonic() < _DB_RETRY_AFTER:
+        return _run_local_query(query, params)
+    try:
+        conn = get_connection()
+    except (psycopg.OperationalError, RuntimeError):
+        _LOCAL_FALLBACK = True
+        _DB_RETRY_AFTER = time.monotonic() + 15
+        return _run_local_query(query, params)
     try:
         with conn.cursor() as cur:
             cur.execute(query, params)
@@ -21,6 +40,82 @@ def run_query(query, params=None):
             return pd.DataFrame()
     finally:
         conn.close()
+
+
+def _run_local_query(query, params=None):
+    """Run dashboard reads against the bundled CSVs when PostgreSQL is down."""
+    normalized = re.sub(r"::\s*numeric", "", query, flags=re.IGNORECASE).replace("%s", "?")
+    normalized = normalized.replace(
+        "SUM(lost_sales_units) / SUM(true_demand)",
+        "1.0 * SUM(lost_sales_units) / SUM(true_demand)",
+    )
+    tables = load_local_tables()
+    sqlite_params = []
+    for value in params or []:
+        if isinstance(value, pd.Timestamp):
+            value = value.date().isoformat()
+        elif hasattr(value, "isoformat") and not isinstance(value, str):
+            value = value.isoformat()
+        elif hasattr(value, "item"):
+            value = value.item()
+        sqlite_params.append(value)
+
+    if "DISTINCT ON (p.product_id)" in query:
+        products, categories = tables["products"], tables["categories"]
+        inventory = tables["inventory"].copy()
+        inventory["date"] = pd.to_datetime(inventory["date"], errors="coerce")
+        latest = inventory.sort_values("date").drop_duplicates("product_id", keep="last")
+        result = products[["product_id", "product_name", "category_id", "stock_unit"]].merge(
+            categories[["category_id", "category_name"]], on="category_id", how="left"
+        ).merge(latest, on="product_id", how="left")
+        result["latest_inventory_date"] = result["date"]
+        result["current_stock"] = result["closing_stock"].fillna(0)
+        result["opening_stock"] = result["opening_stock"].fillna(0)
+        result["units_received"] = result["units_received"].fillna(0)
+        result["stockout_flag"] = result["stockout_flag"].fillna(False)
+        age = (pd.Timestamp.now().normalize() - result["date"]).dt.days
+        result["stock_status"] = age.map(lambda value: "No Inventory History" if pd.isna(value)
+                                         else ("Needs Reconciliation" if value > 30 else "Up to Date"))
+        result["days_since_last_record"] = age.astype("Int64")
+        return result[["product_id", "product_name", "category_name", "stock_unit",
+                       "latest_inventory_date", "current_stock", "opening_stock",
+                       "units_received", "stockout_flag", "stock_status", "days_since_last_record"]]
+
+    if "AVG(po.actual_delivery_date - po.order_date)" in query:
+        suppliers, orders = tables["suppliers"], tables["purchase_orders"].copy()
+        actual = pd.to_datetime(orders["actual_delivery_date"], errors="coerce")
+        order_date = pd.to_datetime(orders["order_date"], errors="coerce")
+        expected = pd.to_datetime(orders["expected_delivery_date"], errors="coerce")
+        orders["actual_lead"] = (actual - order_date).dt.days
+        orders["delay"] = (actual - expected).dt.days
+        orders["on_time"] = actual.le(expected)
+        summary = orders.groupby("supplier_id").agg(
+            num_purchase_orders=("purchase_order_id", "count"),
+            total_units_ordered=("quantity_ordered", "sum"),
+            avg_actual_lead_time=("actual_lead", "mean"),
+            avg_delay_days=("delay", "mean"),
+            on_time_delivery_rate=("on_time", "mean"),
+        ).reset_index()
+        result = suppliers.merge(summary, on="supplier_id", how="left")
+        return result[["supplier_name", "num_purchase_orders", "total_units_ordered",
+                       "nominal_lead_time_days", "avg_actual_lead_time", "avg_delay_days",
+                       "on_time_delivery_rate"]].sort_values(
+                           "num_purchase_orders", ascending=False, na_position="last").reset_index(drop=True)
+
+    global _LOCAL_SQLITE
+    with _LOCAL_SQLITE_LOCK:
+        if _LOCAL_SQLITE is None:
+            _LOCAL_SQLITE = sqlite3.connect(":memory:", check_same_thread=False)
+            for name, frame in tables.items():
+                frame.to_sql(name, _LOCAL_SQLITE, index=False, if_exists="replace")
+        return pd.read_sql_query(normalized, _LOCAL_SQLITE, params=sqlite_params)
+
+
+def data_source_status():
+    """Report the active source used for dashboard reads."""
+    if _LOCAL_FALLBACK:
+        return {"mode": "csv", "path": str(dataset_path())}
+    return {"mode": "postgres", "path": os.getenv("DB_NAME", "smart_inventory")}
 
 # Ensure project root is in sys.path for imports
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -38,7 +133,7 @@ def get_date_range():
         pass
     # CSV fallback
     try:
-        csv_path = os.path.join(BASE_DIR, 'data', 'raw', 'sales.csv')
+        csv_path = dataset_path() / 'sales.csv'
         if os.path.exists(csv_path):
             sales_df = pd.read_csv(csv_path)
             if 'date' in sales_df.columns:

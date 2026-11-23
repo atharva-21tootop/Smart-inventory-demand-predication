@@ -7,7 +7,9 @@ from PostgreSQL using strict read-only transactions.
 import datetime
 from typing import Dict, Any, Optional
 import pandas as pd
+import psycopg
 from database.db_connection import get_connection
+from database.local_data import load_local_tables
 
 
 def extract_stage10_source_data(dbname: Optional[str] = None) -> Dict[str, pd.DataFrame]:
@@ -20,7 +22,33 @@ def extract_stage10_source_data(dbname: Optional[str] = None) -> Dict[str, pd.Da
       - 'inventory': daily historical stock snapshots
       - 'promotions': historical promotional campaign dates and discount percentages
     """
-    conn = get_connection(dbname=dbname)
+    try:
+        conn = get_connection(dbname=dbname)
+    except (psycopg.OperationalError, RuntimeError):
+        tables = load_local_tables()
+        sales = tables["sales"].copy()
+        products = tables["products"].merge(
+            tables["categories"][["category_id", "category_name"]],
+            on="category_id", how="left",
+        )
+        inventory = tables["inventory"].copy()
+        for frame, column in ((sales, "date"), (inventory, "date")):
+            frame[column] = pd.to_datetime(frame[column]).dt.date
+        for column in ("start_date", "end_date"):
+            tables["promotions"][column] = pd.to_datetime(
+                tables["promotions"][column], errors="coerce"
+            ).dt.date
+        sales["quantity"] = pd.to_numeric(sales["quantity"], errors="coerce")
+        return {
+            "sales": sales,
+            "products": products,
+            "categories": tables["categories"],
+            "inventory": inventory,
+            "promotions": tables["promotions"],
+            "promo_eligibility": sales.loc[
+                sales["promotion_id"].notna(), ["promotion_id", "product_id"]
+            ].drop_duplicates().reset_index(drop=True),
+        }
     # Enforce read-only transaction mode
     conn.read_only = True
     

@@ -1,6 +1,9 @@
 # Environments
 .env
 .venv
+.venv_local/
+.venv_paddleocr/
+.venv_paddleocr_gpu/
 env/
 venv/
 ENV/

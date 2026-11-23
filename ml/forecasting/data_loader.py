@@ -15,7 +15,9 @@ import datetime
 from pathlib import Path
 from typing import Dict, Any, Optional, Tuple
 import pandas as pd
+import psycopg
 from database.db_connection import get_connection
+from database.local_data import load_local_tables
 
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
@@ -48,7 +50,16 @@ def extract_target_date_stockout_mask(
     using a strictly read-only transaction against PostgreSQL.
     Returns DataFrame with columns: ['product_id', 'date', 'stockout_flag'].
     """
-    conn = get_connection(dbname=dbname)
+    try:
+        conn = get_connection(dbname=dbname)
+    except (psycopg.OperationalError, RuntimeError):
+        inventory = load_local_tables()["inventory"][[
+            "product_id", "date", "stockout_flag",
+        ]].copy()
+        inventory["date"] = pd.to_datetime(inventory["date"]).dt.date
+        inventory = inventory[inventory["date"] <= datetime.date(2025, 12, 31)]
+        inventory = inventory.sort_values(["date", "product_id"]).reset_index(drop=True)
+        return inventory
     conn.read_only = True
     try:
         with conn.cursor() as cur:

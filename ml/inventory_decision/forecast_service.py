@@ -3,9 +3,11 @@ import pandas as pd
 import joblib
 from pathlib import Path
 from typing import Tuple, Dict
+from ml.forecasting.preprocessor import ALL_FEATURE_COLUMNS
 
-FEATURES_CSV = Path(__file__).resolve().parents[3] / "data" / "processed" / "stage10" / "daily_product_features.csv"
-MODEL_PATH = Path(__file__).resolve().parents[3] / "data" / "processed" / "stage11" / "best_forecasting_model.joblib"
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+FEATURES_CSV = PROJECT_ROOT / "data" / "processed" / "stage10" / "daily_product_features.csv"
+MODEL_PATH = PROJECT_ROOT / "data" / "processed" / "stage11" / "best_forecasting_model.joblib"
 
 def load_features() -> pd.DataFrame:
     """Load the stage10 daily product features.
@@ -36,15 +38,23 @@ def generate_forecasts() -> Tuple[pd.DataFrame, Dict[str, str]]:
     features = features.copy()
     features["date"] = pd.to_datetime(features["date"])
     # Predict using model (assumes model works directly on DataFrame without target column)
-    # Drop non‑feature columns if present
-    feature_cols = [c for c in features.columns if c not in ["product_id", "date"]]
-    X = features[feature_cols]
+    missing = sorted(set(ALL_FEATURE_COLUMNS) - set(features.columns))
+    if missing:
+        raise ValueError(f"Stage 10 dataset is missing model features: {missing}")
+    if "has_sufficient_history_28d" in features.columns:
+        features = features[features["has_sufficient_history_28d"].astype(bool)]
+    latest = features.sort_values(["product_id", "date"]).groupby(
+        "product_id", as_index=False, sort=False
+    ).tail(1).copy()
+    if latest.empty:
+        raise ValueError("No products have enough history for demand forecasting")
+    X = latest[ALL_FEATURE_COLUMNS]
     preds = model.predict(X)
     # Build forecast DataFrame
     forecast_df = pd.DataFrame({
-        "product_id": features["product_id"],
-        "forecast_date": features["date"] + pd.Timedelta(days=1),
+        "product_id": latest["product_id"],
+        "forecast_date": latest["date"] + pd.Timedelta(days=1),
         "forecast_qty": preds,
     })
-    meta = {"generated_on": pd.Timestamp.now().isoformat(), "feature_rows": len(features)}
+    meta = {"generated_on": pd.Timestamp.now().isoformat(), "feature_rows": len(latest)}
     return forecast_df, meta

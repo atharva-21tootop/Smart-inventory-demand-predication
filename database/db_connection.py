@@ -32,4 +32,6 @@ def get_connection(dbname=None):
         dbname=db,
         user=user,
         password=password,
+        # Keep an unavailable local database from blocking Streamlit's first render.
+        connect_timeout=int(os.getenv("DB_CONNECT_TIMEOUT", "3")),
     )

@@ -1,9 +1,16 @@
-# Minimal requirements for project foundation
-pandas
-numpy
-pytest
-psycopg[binary]
-python-dotenv==1.2.3
-PyYAML
-joblib==1.6.0
-scikit-learn==1.9.1
+# Application and database
+streamlit>=1.40,<2
+pandas>=2.2,<4
+numpy>=1.26,<3
+psycopg[binary]>=3.2,<4
+python-dotenv>=1.0,<2
+Pillow>=10,<14
+pypdfium2>=4.30,<6
+
+# Data generation, ETL, and forecasting
+PyYAML>=6,<7
+joblib>=1.4,<2
+scikit-learn>=1.5,<2
+
+# Project verification
+pytest>=8,<10

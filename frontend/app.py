@@ -26,6 +26,7 @@ from frontend.data.dashboard_queries import (
     get_supplier_metrics,
     get_customer_metrics,
     get_current_stock_per_product,
+    data_source_status,
 )
 try:
     from utils.image_validator import validate_invoice_image, DOCUMENT_TYPES
@@ -64,7 +65,11 @@ NAVIGATION_PAGES = [
     "Sales Analytics",
     "Product Analytics",
     "Inventory Analytics",
-    "Invoice Scanner"
+    "Promotion Analytics",
+    "Supplier Analytics",
+    "Customer Analytics",
+    "Invoice Scanner",
+    "AI/ML Pipeline",
 ]
 
 # Ensure safe fallback if an outdated page selection exists in session state
@@ -82,6 +87,14 @@ st.sidebar.markdown("---")
 st.sidebar.header("Global Filters")
 
 db_min_date, db_max_date = get_date_range()
+
+source_status = data_source_status()
+if source_status["mode"] == "csv":
+    st.warning(
+        "PostgreSQL is offline. Read-only dashboards and ML pipelines are using the local "
+        f"synthetic dataset at `{source_status['path']}`. Invoice approval and database writes "
+        "remain unavailable until PostgreSQL is started."
+    )
 
 if pd.isnull(db_min_date) or pd.isnull(db_max_date):
     st.error("Unable to determine date range from PostgreSQL database or raw CSV fallback. Please ensure the data sources are available and initialized.")
@@ -811,112 +824,103 @@ elif page == "Invoice Scanner":
                 st.caption(f"Invoice history will populate once Stage 9 migration is applied to PostgreSQL.")
 
     # =========================================================================
-    # PAGE: ML Feature Engineering (Stage 10)
-    # =========================================================================
-    elif page == "ML Feature Engineering":
-        st.header("⚙️ Stage 10: ML Feature Engineering")
-        st.markdown(
-            "Transforms historical retail sales and daily inventory snapshots into a structured, "
-            "product-level daily time-series dataset engineered for demand forecasting models (Stage 11). "
-            "Enforces strict **zero-leakage** constraints and deterministic temporal precedence."
-        )
+# PAGE: Accessible Stage 10/11 ML pipelines and Stage 13 simulation outputs
+# =========================================================================
+elif page == "AI/ML Pipeline":
+    from pathlib import Path
+    import json
 
-        try:
-            from ml.features import run_stage10_pipeline, load_latest_stage10_artifacts
-        except ImportError:
-            st.error("ML Feature Engineering module could not be loaded. Please ensure ml/features/ is present.")
-            st.stop()
+    from ml.features import run_stage10_pipeline, load_latest_stage10_artifacts
+    from ml.forecasting.forecast_pipeline import run_stage11_pipeline, STAGE11_OUTPUT_DIR
+    from ml.inventory_decision.forecast_service import generate_forecasts
 
-        # Action Toolbar
-        col_act1, col_act2 = st.columns([2, 5])
-        with col_act1:
-            run_btn = st.button("🚀 Run / Regenerate Feature Pipeline", type="primary", use_container_width=True)
+    st.header("AI/ML Demand Pipeline")
+    st.caption("Run auditable feature engineering, compare forecasting models, and inspect product-level demand forecasts.")
+    action1, action2, action3 = st.columns(3)
+    run_features = action1.button("Run Stage 10 · Build Features", type="primary", use_container_width=True)
+    run_model = action2.button("Run Stage 11 · Train & Evaluate", use_container_width=True)
+    make_forecast = action3.button("Generate Next-Day Forecast", use_container_width=True)
 
-        if run_btn:
-            with st.spinner("Extracting historical data from PostgreSQL & generating engineered features..."):
-                try:
-                    success, feat_df, metrics, artifacts = run_stage10_pipeline()
-                    st.success("✅ Feature pipeline completed successfully with zero target leakage!")
-                    st.session_state["stage10_run_success"] = True
-                except Exception as exc:
-                    st.error(f"❌ Feature pipeline failed: {exc}")
+    if run_features:
+        with st.spinner("Building leakage-checked product/day features..."):
+            try:
+                _, feature_df, feature_metrics, _ = run_stage10_pipeline()
+                st.success(f"Stage 10 completed: {len(feature_df):,} rows; leakage validation passed.")
+                st.json(feature_metrics)
+            except Exception as exc:
+                st.error(f"Stage 10 failed: {exc}")
 
-        # Load latest artifacts
-        artifacts_data = load_latest_stage10_artifacts()
+    if run_model:
+        with st.spinner("Training time-ordered baselines and classical forecasting models..."):
+            try:
+                _, model_metadata, _ = run_stage11_pipeline()
+                winner = model_metadata["selected_model"]
+                st.success(f"Stage 11 completed. Selected model: {winner['model_name']}.")
+                st.json(winner)
+            except Exception as exc:
+                st.error(f"Stage 11 failed: {exc}")
 
-        if not artifacts_data.get("exists", False):
-            st.info("ℹ️ No feature artifacts found on disk yet. Click **Run / Regenerate Feature Pipeline** above to process historical data.")
-        else:
-            meta = artifacts_data.get("metadata", {})
-            metrics = meta.get("metrics", {})
-            
-            # KPI Summary Cards
-            st.subheader("1. Pipeline Metrics & Scope")
-            kpi_cols = st.columns(5)
-            kpi_cols[0].metric("Total Rows", f"{metrics.get('total_output_rows', 0):,}")
-            kpi_cols[1].metric("Feature Columns", f"{metrics.get('total_columns', 0)}")
-            kpi_cols[2].metric("Products", f"{metrics.get('distinct_products', 0)}")
-            kpi_cols[3].metric("Date Range", f"{metrics.get('min_sales_date', '')} to {metrics.get('max_sales_date', '')}")
-            kpi_cols[4].metric("28d Ready Rows", f"{metrics.get('rows_with_sufficient_history_28d', 0):,}")
+    if make_forecast:
+        with st.spinner("Generating a next-day forecast per product..."):
+            try:
+                forecast_df, forecast_metadata = generate_forecasts()
+                st.success(f"Generated {len(forecast_df)} product forecasts.")
+                st.caption(f"Generated at {forecast_metadata['generated_on']}")
+                st.dataframe(forecast_df, use_container_width=True)
+                st.bar_chart(forecast_df.set_index("product_id")["forecast_qty"])
+            except Exception as exc:
+                st.error(f"Forecast unavailable: {exc}. Run Stage 10 and Stage 11 first.")
 
-            # Data Integrity & Temporal Precautions
-            st.markdown("---")
-            st.subheader("2. Verified Data Integrity & Leakage Prevention")
-            col_info1, col_info2 = st.columns(2)
-            with col_info1:
-                st.markdown("**🛡️ Target Leakage Defenses:**")
-                st.markdown("""
-                - **Target Separation**: `demand_units` (actual daily quantity sold) is preserved strictly as the modeling target.
-                - **Shifted Rolling Windows**: All rolling stats (means, sums, stds) are computed on `demand_units.shift(1)` (closed='left'). Current day demand is never observed.
-                - **Group-Isolated Lags**: Time lags (`demand_lag_1`, `7`, `14`, `28`) strictly reset per product; zero cross-product bleed.
-                - **Historical Inventory Only**: Features reflect preceding day (T - 1) stock levels. Current day closing stock is strictly excluded.
-                """)
-            with col_info2:
-                st.markdown("**⚠️ Historical Inventory Coverage Note:**")
-                st.warning(
-                    "Historical inventory records span **2025-01-01 to 2026-01-07**. "
-                    "Features for date T strictly use T - 1 inventory. "
-                    "Gaps or non-covered dates carry `has_prev_day_inventory = False` rather than fabricated values."
-                )
+    features = load_latest_stage10_artifacts()
+    if features.get("exists"):
+        metadata = features.get("metadata", {})
+        metrics = metadata.get("metrics", {})
+        st.subheader("Stage 10 · Feature Engineering")
+        metric_cols = st.columns(5)
+        metric_cols[0].metric("Feature rows", f"{metrics.get('total_output_rows', 0):,}")
+        metric_cols[1].metric("Products", f"{metrics.get('distinct_products', 0):,}")
+        metric_cols[2].metric("Features", metrics.get("total_columns", 0))
+        metric_cols[3].metric("Mature rows", f"{metrics.get('rows_with_sufficient_history_28d', 0):,}")
+        metric_cols[4].metric("Leakage check", "Passed" if metrics.get("leakage_validation_passed") else "Check")
+        st.dataframe(features.get("preview_df", pd.DataFrame()), use_container_width=True)
+    else:
+        st.info("No Stage 10 artifacts found yet. Run the feature pipeline above.")
 
-            # Feature Dataset Preview
-            st.markdown("---")
-            st.subheader("3. Product-Level Feature Dataset Preview")
-            preview_df = artifacts_data.get("preview_df", pd.DataFrame())
-            st.dataframe(preview_df, use_container_width=True)
+    model_metadata_path = STAGE11_OUTPUT_DIR / "stage11_metadata.json"
+    predictions_path = STAGE11_OUTPUT_DIR / "test_predictions.csv"
+    if model_metadata_path.is_file():
+        with model_metadata_path.open(encoding="utf-8") as file:
+            model_metadata = json.load(file)
+        selected = model_metadata.get("selected_model", {})
+        st.subheader("Stage 11 · Forecast Evaluation")
+        model_cols = st.columns(4)
+        model_cols[0].metric("Selected model", selected.get("model_name", "Unknown"))
+        model_cols[1].metric("Test MAE", f"{selected.get('test_uncensored_mae', 0):.3f}")
+        model_cols[2].metric("Test WAPE", f"{selected.get('test_uncensored_wape', 0):.1%}")
+        model_cols[3].metric("Test RMSE", f"{selected.get('test_uncensored_rmse', 0):.3f}")
+        if predictions_path.is_file():
+            predictions = pd.read_csv(predictions_path, parse_dates=["date"])
+            summary = predictions.groupby("date", as_index=False).agg(
+                actual_demand=("actual_demand", "sum"),
+                predicted_demand=("predicted_demand", "sum"),
+            )
+            st.line_chart(summary.set_index("date"))
+            st.dataframe(predictions.head(100), use_container_width=True)
+    else:
+        st.info("No Stage 11 model artifacts found yet. Run Stage 11 after Stage 10.")
 
-            # Downloads
-            csv_path = artifacts_data.get("csv_path")
-            parquet_path = artifacts_data.get("parquet_path")
-            
-            dl_col1, dl_col2 = st.columns(2)
-            if csv_path and os.path.exists(csv_path):
-                with open(csv_path, "rb") as f:
-                    dl_col1.download_button(
-                        label="📥 Download Features Dataset (CSV)",
-                        data=f,
-                        file_name="daily_product_features.csv",
-                        mime="text/csv",
-                        use_container_width=True
-                    )
-            if parquet_path and os.path.exists(parquet_path):
-                with open(parquet_path, "rb") as f:
-                    dl_col2.download_button(
-                        label="📥 Download Features Dataset (Parquet)",
-                        data=f,
-                        file_name="daily_product_features.parquet",
-                        mime="application/octet-stream",
-                        use_container_width=True
-                    )
-
-            # Feature Dictionary & Quality Summary Tabs
-            st.markdown("---")
-            st.subheader("4. Documentation & Quality Reports")
-            tab_dict, tab_qual = st.tabs(["📋 Feature Data Dictionary", "🔍 Column Quality & Null Counts"])
-            with tab_dict:
-                st.dataframe(artifacts_data.get("dictionary_df", pd.DataFrame()), use_container_width=True)
-            with tab_qual:
-                st.dataframe(artifacts_data.get("quality_df", pd.DataFrame()), use_container_width=True)
+    simulation_path = Path(__file__).resolve().parents[1] / "ml" / "inventory_decision" / "simulation" / "output" / "experiment_records.csv"
+    if simulation_path.is_file():
+        simulation = pd.read_csv(simulation_path)
+        if not simulation.empty and {"scenario_name", "service_level", "stockout_rate"}.issubset(simulation.columns):
+            st.subheader("Stage 13 · Inventory Policy Simulation")
+            scenario_summary = simulation.groupby("scenario_name", as_index=False).agg(
+                service_level=("service_level", "mean"),
+                stockout_rate=("stockout_rate", "mean"),
+                avg_on_hand=("avg_on_hand", "mean"),
+            )
+            st.bar_chart(scenario_summary.set_index("scenario_name")["service_level"])
+            st.dataframe(scenario_summary, use_container_width=True)
 
 
 
