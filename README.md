@@ -34,8 +34,7 @@ A system combining Data Engineering, Data Analytics, Machine Learning, Inventory
 See `docs/architecture/system-architecture.md`.
 
 ## Technology Stack
-- **Frontend**: React
-- **Backend**: FastAPI + Python
+- **Web application**: Streamlit + Python (the checked-in app connects directly to PostgreSQL; no React client or FastAPI server is present)
 - **Database**: PostgreSQL
 - **Data Generation**: Python, Pandas, NumPy
 - **ETL**: Python, Pandas, SQL
@@ -68,3 +67,36 @@ See `PROJECT_STATUS.md` for exact tracking.
 
 ## Future Scope
 Advanced engineering and cloud deployment (Docker, Airflow, Data Warehouse).
+
+## Run locally on Windows
+
+The checked-in application is a Streamlit dashboard that queries PostgreSQL directly. It does not currently expose a separate HTTP backend/API. Start it from PowerShell in the project root:
+
+```powershell
+py -3.13 -m venv .venv_local
+.\.venv_local\Scripts\python.exe -m pip install --upgrade pip
+.\.venv_local\Scripts\python.exe -m pip install -r requirements.txt
+Copy-Item .env.example .env
+```
+
+Edit `.env` and set `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, and the actual local `DB_PASSWORD`. Do not commit `.env`. PostgreSQL must be installed and running. Initialize the database using the included synthetic dataset (choose the desired dataset directory):
+
+```powershell
+.\.venv_local\Scripts\python.exe database/load/load_raw_data.py --data-dir data/raw_43
+```
+
+The base loader creates the database and applies `database/schema/schema.sql`. Invoice scanning requires the Stage 9 migration, which can be applied after the base schema using `psql`:
+
+```powershell
+psql -h localhost -U postgres -d smart_inventory -f database/migrations/stage9_invoice_tables.sql
+```
+
+Then launch the full checked-in web application with one command:
+
+```powershell
+.\run_local.ps1
+```
+
+Open <http://localhost:5173>. There is no separate backend URL; database connectivity is configured through `.env`. Invoice OCR uses available local engines (Windows OCR, Tesseract, or the optional isolated PaddleOCR worker). Tesseract and PaddleOCR are optional and require their own local installations/environments; no external API key is required by the checked-in application.
+
+If PostgreSQL is temporarily unavailable, the read-only dashboards and Stage 10/11 ML workflows can use the bundled CSV dataset selected by `DATA_DIR` (defaults to `data/raw_43`). Invoice approval and other PostgreSQL writes require the database. The **AI/ML Pipeline** page provides controls for Stage 10 features, Stage 11 model training/evaluation, next-day forecasts, and the saved Stage 13 inventory-policy simulation.
