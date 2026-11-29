@@ -58,6 +58,12 @@ data/invoices/
 # Database backups
 database/backups/
 
-# Temporary scripts
+# Temporary scripts and artifacts
 temp_*.py
 tmp_*.py
+*.dump
+*.tmp
+scratch/
+test_*.db
+*.sqlite
+
