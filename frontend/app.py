@@ -28,7 +28,9 @@ from frontend.data.dashboard_queries import (
     get_current_stock_per_product,
     data_source_status,
 )
+import importlib
 import frontend.utils.ui_charts as uc
+importlib.reload(uc)
 import plotly.express as px
 import plotly.graph_objects as go
 from pathlib import Path
@@ -336,6 +338,11 @@ elif page == "Inventory Analytics":
         st.subheader("Live Policy Replenishment: Current Stock vs Reorder Point")
         st.caption("Items highlighted in Red have current on-hand stock below or equal to their calculated Reorder Point (ROP).")
         recom_df = pd.read_csv(recom_path)
+        if "current_stock" not in recom_df.columns:
+            for cand in ["on_hand_stock", "available_stock", "closing_stock", "stock"]:
+                if cand in recom_df.columns:
+                    recom_df["current_stock"] = recom_df[cand]
+                    break
         st.plotly_chart(uc.plot_stock_vs_reorder(recom_df, limit=15), use_container_width=True)
 
     # Current Live Stock per Product Table
@@ -1147,6 +1154,16 @@ elif page == "AI/ML Pipeline":
         exp_comp_path = Path("artifacts/metrics/model_comparison.csv")
         if exp_comp_path.exists():
             comp_df = pd.read_csv(exp_comp_path)
+            if "mae" not in comp_df.columns:
+                for cand in ["cv_mae_mean", "test_mae", "mean_absolute_error", "test_uncensored_mae"]:
+                    if cand in comp_df.columns:
+                        comp_df["mae"] = comp_df[cand]
+                        break
+            if "wape" not in comp_df.columns:
+                for cand in ["cv_wape_mean", "test_wape", "wape_pct", "test_uncensored_wape"]:
+                    if cand in comp_df.columns:
+                        comp_df["wape"] = comp_df[cand]
+                        break
             st.plotly_chart(uc.plot_model_comparison_benchmark(comp_df), use_container_width=True)
             st.dataframe(comp_df, use_container_width=True)
 
@@ -1239,6 +1256,10 @@ elif page == "AI/ML Pipeline":
         pred_err_path = Path("artifacts/metrics/prediction_errors.csv")
         if pred_err_path.exists():
             errors_df = pd.read_csv(pred_err_path)
+            if "actual" not in errors_df.columns and "actual_demand" in errors_df.columns:
+                errors_df["actual"] = errors_df["actual_demand"]
+            if "predicted" not in errors_df.columns and "predicted_demand" in errors_df.columns:
+                errors_df["predicted"] = errors_df["predicted_demand"]
             col_pe1, col_pe2 = st.columns(2)
             with col_pe1:
                 st.plotly_chart(uc.plot_actual_vs_predicted_scatter(errors_df), use_container_width=True)
@@ -1268,6 +1289,8 @@ elif page == "AI/ML Pipeline":
         feat_imp_path = Path("artifacts/metrics/feature_importance.csv")
         if feat_imp_path.exists():
             feat_imp_df = pd.read_csv(feat_imp_path)
+            if "importance" not in feat_imp_df.columns and "importance_mean_mae_drop" in feat_imp_df.columns:
+                feat_imp_df["importance"] = feat_imp_df["importance_mean_mae_drop"]
             st.plotly_chart(uc.plot_feature_importance_ranking(feat_imp_df, top_n=15), use_container_width=True)
             st.dataframe(feat_imp_df.head(20), use_container_width=True)
 
