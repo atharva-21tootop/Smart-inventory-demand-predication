@@ -348,11 +348,15 @@ def get_stockout_overview(start_date=None, end_date=None):
 def get_product_details(category=None):
     query = """
     WITH product_sales AS (
-        SELECT product_id, SUM(quantity) as units_sold FROM sales GROUP BY product_id
+        SELECT product_id, SUM(quantity) as units_sold, SUM(revenue) as revenue FROM sales GROUP BY product_id
     ), product_inventory AS (
         SELECT product_id, SUM(lost_sales_units) as lost_sales_units, SUM(CASE WHEN stockout_flag THEN 1 ELSE 0 END) as stockout_days FROM inventory GROUP BY product_id
     )
-    SELECT p.product_name, c.category_name, COALESCE(s.units_sold, 0) as units_sold, COALESCE(i.lost_sales_units, 0) as lost_sales_units, COALESCE(i.stockout_days, 0) as stockout_days
+    SELECT p.product_name, c.category_name, p.base_price,
+           COALESCE(s.units_sold, 0) as units_sold,
+           COALESCE(s.revenue, 0) as revenue,
+           COALESCE(i.lost_sales_units, 0) as lost_sales_units,
+           COALESCE(i.stockout_days, 0) as stockout_days
     FROM products p
     LEFT JOIN categories c ON p.category_id = c.category_id
     LEFT JOIN product_sales s ON p.product_id = s.product_id
