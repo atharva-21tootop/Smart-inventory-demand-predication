@@ -1,0 +1,15 @@
+{
+  "test_uncensored_mae": 1.9538,
+  "test_uncensored_rmse": 2.8789,
+  "test_uncensored_wape": 0.0911,
+  "test_uncensored_mbe_bias": 0.0394,
+  "test_uncensored_smape_pct": 9.55,
+  "test_sample_count": 918,
+  "censored_stockout_count": 2,
+  "error_analysis": {
+    "high_demand_products_mae": 2.5913,
+    "low_demand_products_mae": 1.3621,
+    "stockout_periods_mae": 13.635,
+    "non_stockout_mae": 1.954
+  }
+}

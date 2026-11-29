@@ -32,10 +32,17 @@ def run_query(query, params=None):
                 columns = [col[0] for col in cur.description]
                 rows = cur.fetchall()
                 df = pd.DataFrame(rows, columns=columns)
-                # Convert decimal.Decimal columns to float for Streamlit/Altair
+                # Convert decimal.Decimal columns to float and date columns to datetime for Streamlit/Altair
+                import datetime
                 for col in df.columns:
-                    if len(df) > 0 and isinstance(df[col].iloc[0], decimal.Decimal):
-                        df[col] = df[col].astype(float)
+                    if len(df) > 0:
+                        non_null = df[col].dropna()
+                        if len(non_null) > 0:
+                            first_val = non_null.iloc[0]
+                            if isinstance(first_val, decimal.Decimal):
+                                df[col] = df[col].astype(float)
+                            elif isinstance(first_val, (datetime.date, datetime.datetime)) and not isinstance(first_val, pd.Timestamp):
+                                df[col] = pd.to_datetime(df[col])
                 return df
             return pd.DataFrame()
     finally:

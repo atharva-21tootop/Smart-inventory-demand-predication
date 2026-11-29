@@ -1,0 +1,32 @@
+{
+  "daily_true_demand": {
+    "count": 7300,
+    "mean": 21.6177,
+    "median": 24.0,
+    "mode": 5.0,
+    "variance": 117.7874,
+    "std": 10.853,
+    "min": 0.0,
+    "q25": 14.0,
+    "q75": 30.0,
+    "iqr": 16.0,
+    "max": 94.0,
+    "skewness": 0.1424,
+    "kurtosis": -0.1677
+  },
+  "sales_transaction_quantity": {
+    "count": 18134,
+    "mean": 8.6783,
+    "median": 7.0,
+    "mode": 7.0,
+    "variance": 48.1865,
+    "std": 6.9416,
+    "min": 1.0,
+    "q25": 4.0,
+    "q75": 10.0,
+    "iqr": 6.0,
+    "max": 70.0,
+    "skewness": 2.1099,
+    "kurtosis": 5.9854
+  }
+}

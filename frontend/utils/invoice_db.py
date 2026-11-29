@@ -398,7 +398,10 @@ def create_new_product(
                     pass
             new_prod_id = f"PROD_{max_num + 1:03d}"
 
-            # 5. Insert new product
+            # 5. Insert new product (ensure prices satisfy schema CHECK constraints > 0)
+            eff_cost = float(cost_price) if cost_price is not None and float(cost_price) > 0 else 100.0
+            eff_base = float(base_price) if base_price is not None and float(base_price) > 0 else 150.0
+
             cur.execute("""
                 INSERT INTO products (
                     product_id, product_name, category_id, supplier_id,
@@ -408,7 +411,7 @@ def create_new_product(
                     %s, %s, %s, 'Regular', 'Stable'
                 );
             """, (new_prod_id, product_name.strip(), category_id, supplier_id,
-                  stock_unit.strip() if stock_unit else "Units", cost_price, base_price))
+                  stock_unit.strip() if stock_unit else "Units", eff_cost, eff_base))
 
         if own_conn:
             conn.commit()

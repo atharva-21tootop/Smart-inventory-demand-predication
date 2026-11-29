@@ -1,0 +1,8 @@
+model_name,model_type,cv_mae_mean,cv_mae_std,cv_rmse_mean,cv_wape_mean,total_cv_training_time_sec
+random_forest,classical_ml,2.1924,0.1403,3.3079,0.1007,1.576
+hist_gradient_boosting,classical_ml,2.2621,0.135,3.3987,0.1039,1.726
+ridge_regression,classical_ml,2.2988,0.1332,3.3783,0.1056,0.353
+moving_average_28d,deterministic_baseline,2.4647,0.1314,3.7887,0.1133,0.007
+moving_average_7d,deterministic_baseline,2.5814,0.1811,3.9223,0.1186,0.007
+seasonal_naive_lag_7,deterministic_baseline,2.9784,0.2178,4.461,0.1368,0.007
+naive_lag_1,deterministic_baseline,3.1305,0.0651,4.8586,0.1439,0.004

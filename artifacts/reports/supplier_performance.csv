@@ -1,0 +1,5 @@
+supplier_id,supplier_name,nominal_lead_time_days,reliability_class,total_orders,on_time_orders,total_units_delivered,mean_actual_lead_time,mean_delay_days,max_delay_days,on_time_delivery_rate_pct,composite_reliability_score,catalog_products_supplied
+SUP_A,Alpha Tech Supplies,3,HIGH,89,89,63000,3.0,0.0,0,100.0,100.0,7
+SUP_B,Beta Components,5,MEDIUM,66,48,50400,4.8,-0.2,1,72.73,80.9,5
+SUP_C,Gamma Electronics,7,MEDIUM,65,39,37050,7.1,0.1,1,60.0,71.5,5
+SUP_D,Delta Imports,10,LOW,39,23,13650,9.8,-0.2,3,58.97,71.3,3

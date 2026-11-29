@@ -1,0 +1,61 @@
+{
+  "simulation_horizon_days": 30,
+  "catalog_products_count": 20,
+  "scenarios_evaluated": [
+    {
+      "scenario_name": "Baseline_95SL",
+      "demand_multiplier": 1.0,
+      "lead_time_multiplier": 1.0,
+      "target_service_level": "95%",
+      "achieved_fill_rate_pct": 96.29,
+      "total_stockout_events": 33,
+      "total_lost_sales_units": 480,
+      "total_holding_cost_inr": 2231.29,
+      "total_procurement_cost_inr": 474378.48
+    },
+    {
+      "scenario_name": "Demand_Surge_+25%",
+      "demand_multiplier": 1.25,
+      "lead_time_multiplier": 1.0,
+      "target_service_level": "95%",
+      "achieved_fill_rate_pct": 95.93,
+      "total_stockout_events": 35,
+      "total_lost_sales_units": 670,
+      "total_holding_cost_inr": 1942.81,
+      "total_procurement_cost_inr": 639460.78
+    },
+    {
+      "scenario_name": "Supply_Delay_+50%",
+      "demand_multiplier": 1.0,
+      "lead_time_multiplier": 1.5,
+      "target_service_level": "95%",
+      "achieved_fill_rate_pct": 92.99,
+      "total_stockout_events": 59,
+      "total_lost_sales_units": 917,
+      "total_holding_cost_inr": 2454.08,
+      "total_procurement_cost_inr": 499769.45
+    },
+    {
+      "scenario_name": "High_Reliability_99SL",
+      "demand_multiplier": 1.0,
+      "lead_time_multiplier": 1.0,
+      "target_service_level": "99%",
+      "achieved_fill_rate_pct": 96.42,
+      "total_stockout_events": 33,
+      "total_lost_sales_units": 463,
+      "total_holding_cost_inr": 2253.51,
+      "total_procurement_cost_inr": 474171.54
+    },
+    {
+      "scenario_name": "Lean_JIT_85SL",
+      "demand_multiplier": 1.0,
+      "lead_time_multiplier": 1.0,
+      "target_service_level": "85%",
+      "achieved_fill_rate_pct": 96.35,
+      "total_stockout_events": 34,
+      "total_lost_sales_units": 479,
+      "total_holding_cost_inr": 2145.31,
+      "total_procurement_cost_inr": 475284.36
+    }
+  ]
+}

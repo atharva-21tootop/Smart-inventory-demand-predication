@@ -1,0 +1,3 @@
+table_name,column_name,missing_count,percentage
+products,stock_unit,20,100.0
+sales,promotion_id,18009,99.31

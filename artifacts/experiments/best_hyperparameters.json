@@ -1,0 +1,16 @@
+{
+  "ridge": {
+    "alpha": 1.0
+  },
+  "random_forest": {
+    "n_estimators": 50,
+    "max_depth": 8,
+    "min_samples_leaf": 5
+  },
+  "hist_gradient_boosting": {
+    "learning_rate": 0.05,
+    "max_iter": 150,
+    "max_depth": 8,
+    "l2_regularization": 1.0
+  }
+}

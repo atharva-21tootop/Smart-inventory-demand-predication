@@ -1,0 +1,9 @@
+table_name,row_count,column_count,duplicate_rows,memory_mb
+categories,5,2,0,0.0
+suppliers,4,4,0,0.0
+products,20,9,0,0.0
+customers,500,4,0,0.03
+promotions,2,5,0,0.0
+purchase_orders,259,8,0,0.05
+inventory,7300,10,0,0.93
+sales,18134,9,0,2.29

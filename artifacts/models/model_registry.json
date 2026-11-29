@@ -1,0 +1,75 @@
+{
+  "active_model_version": "v1.0.0",
+  "registered_models": [
+    {
+      "model_name": "HistGradientBoostingRegressor",
+      "version": "v1.0.0",
+      "status": "ACTIVE",
+      "registered_at": "2026-11-29T19:58:41.054930+00:00",
+      "training_dataset_id": "stage10_mature_v1",
+      "feature_schema_version": "1.0.0",
+      "feature_count": 36,
+      "features_used": [
+        "product_id",
+        "category_id",
+        "popularity_class",
+        "demand_pattern_class",
+        "base_price",
+        "cost_price",
+        "demand_lag_1",
+        "demand_lag_7",
+        "demand_lag_14",
+        "demand_lag_28",
+        "rolling_mean_7",
+        "rolling_mean_14",
+        "rolling_mean_28",
+        "rolling_sum_7",
+        "rolling_sum_14",
+        "rolling_sum_28",
+        "rolling_std_7",
+        "rolling_std_14",
+        "rolling_std_28",
+        "days_since_last_sale",
+        "demand_trend_ratio_7_28",
+        "day_of_week",
+        "day_of_month",
+        "month",
+        "quarter",
+        "is_weekend",
+        "day_of_week_sin",
+        "day_of_week_cos",
+        "month_sin",
+        "month_cos",
+        "prev_day_closing_stock",
+        "prev_day_opening_stock",
+        "prev_day_units_received",
+        "prev_day_stockout_flag",
+        "promotion_active",
+        "promotion_discount_pct"
+      ],
+      "hyperparameters": {
+        "learning_rate": 0.05,
+        "max_iter": 150,
+        "max_depth": 8,
+        "l2_regularization": 1.0
+      },
+      "evaluation_metrics": {
+        "test_uncensored_mae": 1.9538,
+        "test_uncensored_rmse": 2.8789,
+        "test_uncensored_wape": 0.0911,
+        "test_uncensored_mbe_bias": 0.0394,
+        "test_uncensored_smape_pct": 9.55,
+        "test_sample_count": 918,
+        "censored_stockout_count": 2,
+        "error_analysis": {
+          "high_demand_products_mae": 2.5913,
+          "low_demand_products_mae": 1.3621,
+          "stockout_periods_mae": 13.635,
+          "non_stockout_mae": 1.954
+        }
+      },
+      "artifact_file": "HistGradientBoostingRegressor_v1.0.0.joblib",
+      "artifact_path": "C:\\Users\\Atharva\\Downloads\\SmartInventoryDemandPrediction\\SmartInventoryDemandPrediction\\artifacts\\models\\HistGradientBoostingRegressor_v1.0.0.joblib"
+    }
+  ]
+}

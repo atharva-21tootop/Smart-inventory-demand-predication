@@ -1,0 +1,154 @@
+{
+  "generated_at": "2026-11-29T20:01:33.493611+00:00",
+  "total_alerts": 13,
+  "critical_count": 6,
+  "high_count": 7,
+  "medium_count": 0,
+  "low_count": 0,
+  "info_count": 0,
+  "alerts": [
+    {
+      "alert_id": "STOCKOUT_PROD_011",
+      "severity": "CRITICAL",
+      "category": "STOCKOUT_RISK",
+      "product_id": "PROD_011",
+      "product_name": "24-inch Monitor",
+      "message": "Critical stockout risk: only 0.7 days of inventory remaining vs 10 days supplier lead time.",
+      "current_stock": 11,
+      "reorder_point": 169,
+      "recommended_action": "Expedite urgent replenishment order of 0 units immediately."
+    },
+    {
+      "alert_id": "STOCKOUT_PROD_013",
+      "severity": "CRITICAL",
+      "category": "STOCKOUT_RISK",
+      "product_id": "PROD_013",
+      "product_name": "32-inch Monitor",
+      "message": "Critical stockout risk: only 2.7 days of inventory remaining vs 10 days supplier lead time.",
+      "current_stock": 14,
+      "reorder_point": 57,
+      "recommended_action": "Expedite urgent replenishment order of 0 units immediately."
+    },
+    {
+      "alert_id": "STOCKOUT_PROD_015",
+      "severity": "CRITICAL",
+      "category": "STOCKOUT_RISK",
+      "product_id": "PROD_015",
+      "product_name": "1TB SSD",
+      "message": "Critical stockout risk: only 2.7 days of inventory remaining vs 7 days supplier lead time.",
+      "current_stock": 82,
+      "reorder_point": 224,
+      "recommended_action": "Expedite urgent replenishment order of 0 units immediately."
+    },
+    {
+      "alert_id": "STOCKOUT_PROD_014",
+      "severity": "CRITICAL",
+      "category": "STOCKOUT_RISK",
+      "product_id": "PROD_014",
+      "product_name": "500GB SSD",
+      "message": "Critical stockout risk: only 3.0 days of inventory remaining vs 7 days supplier lead time.",
+      "current_stock": 89,
+      "reorder_point": 224,
+      "recommended_action": "Expedite urgent replenishment order of 0 units immediately."
+    },
+    {
+      "alert_id": "STOCKOUT_PROD_016",
+      "severity": "CRITICAL",
+      "category": "STOCKOUT_RISK",
+      "product_id": "PROD_016",
+      "product_name": "2TB External HDD",
+      "message": "Critical stockout risk: only 5.3 days of inventory remaining vs 7 days supplier lead time.",
+      "current_stock": 27,
+      "reorder_point": 39,
+      "recommended_action": "Expedite urgent replenishment order of 0 units immediately."
+    },
+    {
+      "alert_id": "STOCKOUT_PROD_012",
+      "severity": "CRITICAL",
+      "category": "STOCKOUT_RISK",
+      "product_id": "PROD_012",
+      "product_name": "27-inch Monitor",
+      "message": "Critical stockout risk: only 7.6 days of inventory remaining vs 10 days supplier lead time.",
+      "current_stock": 115,
+      "reorder_point": 165,
+      "recommended_action": "Expedite urgent replenishment order of 0 units immediately."
+    },
+    {
+      "alert_id": "DELAYED_PO_PO_00250",
+      "severity": "HIGH",
+      "category": "DELAYED_SUPPLIER_ORDER",
+      "product_id": "PROD_011",
+      "supplier_id": "SUP_D",
+      "message": "Purchase order PO_00250 (450 units) is delayed by 332 days past expected delivery (2026-01-02).",
+      "current_stock": null,
+      "reorder_point": null,
+      "recommended_action": "Contact supplier SUP_D to expedite shipment."
+    },
+    {
+      "alert_id": "DELAYED_PO_PO_00252",
+      "severity": "HIGH",
+      "category": "DELAYED_SUPPLIER_ORDER",
+      "product_id": "PROD_015",
+      "supplier_id": "SUP_C",
+      "message": "Purchase order PO_00252 (900 units) is delayed by 334 days past expected delivery (2025-12-31).",
+      "current_stock": null,
+      "reorder_point": null,
+      "recommended_action": "Contact supplier SUP_C to expedite shipment."
+    },
+    {
+      "alert_id": "DELAYED_PO_PO_00254",
+      "severity": "HIGH",
+      "category": "DELAYED_SUPPLIER_ORDER",
+      "product_id": "PROD_013",
+      "supplier_id": "SUP_D",
+      "message": "Purchase order PO_00254 (150 units) is delayed by 330 days past expected delivery (2026-01-04).",
+      "current_stock": null,
+      "reorder_point": null,
+      "recommended_action": "Contact supplier SUP_D to expedite shipment."
+    },
+    {
+      "alert_id": "DELAYED_PO_PO_00255",
+      "severity": "HIGH",
+      "category": "DELAYED_SUPPLIER_ORDER",
+      "product_id": "PROD_014",
+      "supplier_id": "SUP_C",
+      "message": "Purchase order PO_00255 (900 units) is delayed by 333 days past expected delivery (2026-01-01).",
+      "current_stock": null,
+      "reorder_point": null,
+      "recommended_action": "Contact supplier SUP_C to expedite shipment."
+    },
+    {
+      "alert_id": "DELAYED_PO_PO_00256",
+      "severity": "HIGH",
+      "category": "DELAYED_SUPPLIER_ORDER",
+      "product_id": "PROD_016",
+      "supplier_id": "SUP_C",
+      "message": "Purchase order PO_00256 (150 units) is delayed by 331 days past expected delivery (2026-01-03).",
+      "current_stock": null,
+      "reorder_point": null,
+      "recommended_action": "Contact supplier SUP_C to expedite shipment."
+    },
+    {
+      "alert_id": "DELAYED_PO_PO_00258",
+      "severity": "HIGH",
+      "category": "DELAYED_SUPPLIER_ORDER",
+      "product_id": "PROD_012",
+      "supplier_id": "SUP_D",
+      "message": "Purchase order PO_00258 (450 units) is delayed by 326 days past expected delivery (2026-01-08).",
+      "current_stock": null,
+      "reorder_point": null,
+      "recommended_action": "Contact supplier SUP_D to expedite shipment."
+    },
+    {
+      "alert_id": "DELAYED_PO_PO_00259",
+      "severity": "HIGH",
+      "category": "DELAYED_SUPPLIER_ORDER",
+      "product_id": "PROD_003",
+      "supplier_id": "SUP_A",
+      "message": "Purchase order PO_00259 (450 units) is delayed by 331 days past expected delivery (2026-01-03).",
+      "current_stock": null,
+      "reorder_point": null,
+      "recommended_action": "Contact supplier SUP_A to expedite shipment."
+    }
+  ]
+}

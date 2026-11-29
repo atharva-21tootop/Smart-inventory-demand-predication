@@ -1,0 +1,56 @@
+{
+  "freshness": {
+    "total_market_records": 120,
+    "earliest_market_date": "2025-12-14",
+    "latest_market_date": "2025-12-31",
+    "last_synchronization": {
+      "timestamp": "2026-11-30T02:03:15.133922+05:30",
+      "status": "SUCCESS",
+      "records_inserted": 0,
+      "error_message": null
+    },
+    "is_operational": true
+  },
+  "volatility_rankings": [
+    {
+      "commodity": "Wheat",
+      "observation_count": 108,
+      "mean_modal_price": 2238.93,
+      "std_modal_price": 136.4,
+      "coefficient_of_variation": 0.0609,
+      "min_price": 2025.0,
+      "max_price": 2474.55,
+      "price_spread": 449.55,
+      "price_spread_pct": 20.08,
+      "volatility_rating": "Low"
+    },
+    {
+      "commodity": "Rice",
+      "observation_count": 12,
+      "mean_modal_price": 3360.84,
+      "std_modal_price": 164.48,
+      "coefficient_of_variation": 0.0489,
+      "min_price": 3129.36,
+      "max_price": 3604.0,
+      "price_spread": 474.64,
+      "price_spread_pct": 14.12,
+      "volatility_rating": "Low"
+    }
+  ],
+  "detected_anomalies_count": 1,
+  "anomalies_sample": [
+    {
+      "commodity": "Wheat",
+      "market": "Yeshwanthpur Mandi",
+      "state": "Karnataka",
+      "district": "Bangalore",
+      "market_date": "2025-12-18",
+      "modal_price": 2464.65,
+      "market_mean_price": 2179.47,
+      "z_score": 2.2,
+      "movement_type": "SURGE",
+      "deviation_pct": 13.08
+    }
+  ],
+  "decoupling_notice": "Agricultural wholesale commodity prices are maintained strictly for market intelligence and are logically decoupled from electronics retail sales demand forecasting."
+}

@@ -1,0 +1,73 @@
+{
+  "report_generated_at": "2026-11-29T19:59:28.485979+00:00",
+  "baseline_window": "2025-01-29 to 2025-09-30",
+  "monitoring_window": "2025-11-16 to 2025-12-31",
+  "feature_drift_summary": {
+    "feature_drift_details": {
+      "demand_lag_1": {
+        "ks_statistic": 0.0116,
+        "ks_pvalue": 0.999912,
+        "psi": 0.0071,
+        "drift_status": "STABLE"
+      },
+      "demand_lag_7": {
+        "ks_statistic": 0.0128,
+        "ks_pvalue": 0.999447,
+        "psi": 0.0072,
+        "drift_status": "STABLE"
+      },
+      "demand_lag_14": {
+        "ks_statistic": 0.0122,
+        "ks_pvalue": 0.999751,
+        "psi": 0.0088,
+        "drift_status": "STABLE"
+      },
+      "rolling_mean_7": {
+        "ks_statistic": 0.0406,
+        "ks_pvalue": 0.149926,
+        "psi": 0.0552,
+        "drift_status": "STABLE"
+      },
+      "rolling_mean_14": {
+        "ks_statistic": 0.0463,
+        "ks_pvalue": 0.070176,
+        "psi": 0.1684,
+        "drift_status": "MODERATE_DRIFT"
+      },
+      "rolling_std_7": {
+        "ks_statistic": 0.0298,
+        "ks_pvalue": 0.488046,
+        "psi": 0.0269,
+        "drift_status": "STABLE"
+      },
+      "base_price": {
+        "ks_statistic": 0.0,
+        "ks_pvalue": 1.0,
+        "psi": 0.0,
+        "drift_status": "STABLE"
+      },
+      "prev_day_closing_stock": {
+        "ks_statistic": 0.0268,
+        "ks_pvalue": 0.621135,
+        "psi": 0.0051,
+        "drift_status": "STABLE"
+      }
+    },
+    "high_drift_feature_count": 0,
+    "overall_drift_status": "STABLE_OR_MODERATE"
+  },
+  "prediction_performance_summary": {
+    "overall_monitoring_mae": 1.954,
+    "overall_monitoring_wape": 0.0911,
+    "overall_prediction_bias_mbe": 0.0395,
+    "monitoring_days_evaluated": 46,
+    "monitoring_sample_count": 918
+  },
+  "retraining_recommendation": {
+    "recommend_retraining": false,
+    "urgency": "NONE",
+    "reasons": [
+      "Model performance and input distributions remain within acceptable operating thresholds."
+    ]
+  }
+}

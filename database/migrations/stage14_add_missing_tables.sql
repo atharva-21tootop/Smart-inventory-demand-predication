@@ -21,11 +21,11 @@ CREATE TABLE IF NOT EXISTS inventory_movements (
     movement_type VARCHAR(20) NOT NULL,
     reference_id VARCHAR(50),
     operator VARCHAR(50) NOT NULL,
-    movement_date DATE NOT NULL,
-    -- Remove restrictive FK that only allowed purchase receipt references (now generic)
-    ALTER TABLE inventory_movements DROP CONSTRAINT IF EXISTS fk_reference_receipt;
-
+    movement_date DATE NOT NULL
 );
+
+-- Remove restrictive FK that only allowed purchase receipt references (now generic)
+ALTER TABLE inventory_movements DROP CONSTRAINT IF EXISTS fk_reference_receipt;
 
 -- Users
 CREATE TABLE IF NOT EXISTS users (

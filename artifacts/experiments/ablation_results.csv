@@ -1,0 +1,9 @@
+experiment_id,features_retained_count,features_removed_count,val_mae,val_rmse,val_wape,mae_delta_pct_vs_e1
+E1_Full_Features,36,0,2.6168,4.3473,0.1171,0.0
+E2_No_Lags,32,4,2.4748,4.2795,0.1108,-5.43
+E3_No_Rolling_Stats,27,9,2.4884,4.2942,0.1114,-4.91
+E4_No_Calendar,27,9,2.6109,4.341,0.1169,-0.23
+E5_No_Promotions,34,2,2.9822,5.5078,0.1335,13.96
+E6_No_Pricing,34,2,2.6276,4.3661,0.1176,0.41
+E7_No_Inventory,32,4,2.6307,4.3875,0.1178,0.53
+E8_No_Metadata,32,4,2.8568,4.7472,0.1279,9.17

@@ -15,7 +15,7 @@ from pathlib import Path
 
 
 def test_navigation_pages_list_in_app():
-    """Confirms exactly the 5 retained navigation sections in app.py."""
+    """Confirms the 9 active navigation sections in app.py."""
     app_path = Path("frontend/app.py")
     assert app_path.exists(), "frontend/app.py must exist"
     
@@ -33,21 +33,15 @@ def test_navigation_pages_list_in_app():
         "Sales Analytics",
         "Product Analytics",
         "Inventory Analytics",
-        "Invoice Scanner"
-    ]
-    
-    assert pages == expected_retained, f"Navigation list mismatch: {pages} != {expected_retained}"
-    assert len(pages) == 5, f"Expected exactly 5 pages, found {len(pages)}"
-    
-    # Assert removed options are not in the list
-    removed_options = [
         "Promotion Analytics",
         "Supplier Analytics",
         "Customer Analytics",
-        "ML Feature Engineering"
+        "Invoice Scanner",
+        "AI/ML Pipeline"
     ]
-    for removed in removed_options:
-        assert removed not in pages, f"Removed option '{removed}' still found in NAVIGATION_PAGES!"
+    
+    assert pages == expected_retained, f"Navigation list mismatch: {pages} != {expected_retained}"
+    assert len(pages) == 9, f"Expected exactly 9 pages, found {len(pages)}"
 
 
 def test_outdated_session_state_fallback_logic():

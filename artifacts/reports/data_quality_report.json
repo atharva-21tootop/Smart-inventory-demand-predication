@@ -1,0 +1,363 @@
+{
+  "validation_timestamp": "2026-11-29T19:39:18.679947+00:00",
+  "source_directory": "C:\\Users\\Atharva\\Downloads\\SmartInventoryDemandPrediction\\SmartInventoryDemandPrediction\\data\\raw_43",
+  "tables": {
+    "categories": {
+      "rows": 5,
+      "columns": 2,
+      "column_names": [
+        "category_id",
+        "category_name"
+      ],
+      "dtypes": {
+        "category_id": "int64",
+        "category_name": "str"
+      },
+      "duplicate_rows": 0,
+      "missing_values": {}
+    },
+    "suppliers": {
+      "rows": 4,
+      "columns": 4,
+      "column_names": [
+        "supplier_id",
+        "supplier_name",
+        "nominal_lead_time_days",
+        "reliability_class"
+      ],
+      "dtypes": {
+        "supplier_id": "str",
+        "supplier_name": "str",
+        "nominal_lead_time_days": "int64",
+        "reliability_class": "str"
+      },
+      "duplicate_rows": 0,
+      "missing_values": {}
+    },
+    "products": {
+      "rows": 20,
+      "columns": 9,
+      "column_names": [
+        "product_id",
+        "product_name",
+        "category_id",
+        "base_price",
+        "cost_price",
+        "popularity_class",
+        "demand_pattern_class",
+        "supplier_id",
+        "stock_unit"
+      ],
+      "dtypes": {
+        "product_id": "str",
+        "product_name": "str",
+        "category_id": "int64",
+        "base_price": "float64",
+        "cost_price": "float64",
+        "popularity_class": "str",
+        "demand_pattern_class": "str",
+        "supplier_id": "str",
+        "stock_unit": "object"
+      },
+      "duplicate_rows": 0,
+      "missing_values": {
+        "stock_unit": {
+          "missing_count": 20,
+          "percentage": 100.0
+        }
+      }
+    },
+    "customers": {
+      "rows": 500,
+      "columns": 4,
+      "column_names": [
+        "customer_id",
+        "age_group",
+        "location",
+        "customer_segment"
+      ],
+      "dtypes": {
+        "customer_id": "str",
+        "age_group": "str",
+        "location": "str",
+        "customer_segment": "str"
+      },
+      "duplicate_rows": 0,
+      "missing_values": {}
+    },
+    "promotions": {
+      "rows": 2,
+      "columns": 5,
+      "column_names": [
+        "promotion_id",
+        "promotion_name",
+        "discount_percentage",
+        "start_date",
+        "end_date"
+      ],
+      "dtypes": {
+        "promotion_id": "str",
+        "promotion_name": "str",
+        "discount_percentage": "float64",
+        "start_date": "object",
+        "end_date": "object"
+      },
+      "duplicate_rows": 0,
+      "missing_values": {}
+    },
+    "purchase_orders": {
+      "rows": 259,
+      "columns": 8,
+      "column_names": [
+        "purchase_order_id",
+        "product_id",
+        "supplier_id",
+        "order_date",
+        "quantity_ordered",
+        "expected_delivery_date",
+        "actual_delivery_date",
+        "status"
+      ],
+      "dtypes": {
+        "purchase_order_id": "str",
+        "product_id": "str",
+        "supplier_id": "str",
+        "order_date": "object",
+        "quantity_ordered": "int64",
+        "expected_delivery_date": "object",
+        "actual_delivery_date": "object",
+        "status": "str"
+      },
+      "duplicate_rows": 0,
+      "missing_values": {}
+    },
+    "inventory": {
+      "rows": 7300,
+      "columns": 10,
+      "column_names": [
+        "inventory_id",
+        "date",
+        "product_id",
+        "opening_stock",
+        "units_received",
+        "true_demand",
+        "observed_units_sold",
+        "lost_sales_units",
+        "closing_stock",
+        "stockout_flag"
+      ],
+      "dtypes": {
+        "inventory_id": "str",
+        "date": "object",
+        "product_id": "str",
+        "opening_stock": "int64",
+        "units_received": "int64",
+        "true_demand": "int64",
+        "observed_units_sold": "int64",
+        "lost_sales_units": "int64",
+        "closing_stock": "int64",
+        "stockout_flag": "bool"
+      },
+      "duplicate_rows": 0,
+      "missing_values": {}
+    },
+    "sales": {
+      "rows": 18134,
+      "columns": 9,
+      "column_names": [
+        "sale_id",
+        "date",
+        "product_id",
+        "customer_id",
+        "quantity",
+        "unit_price",
+        "discount",
+        "promotion_id",
+        "revenue"
+      ],
+      "dtypes": {
+        "sale_id": "str",
+        "date": "object",
+        "product_id": "str",
+        "customer_id": "str",
+        "quantity": "int64",
+        "unit_price": "float64",
+        "discount": "float64",
+        "promotion_id": "str",
+        "revenue": "float64"
+      },
+      "duplicate_rows": 0,
+      "missing_values": {
+        "promotion_id": {
+          "missing_count": 18009,
+          "percentage": 99.31
+        }
+      }
+    }
+  },
+  "cross_table_integrity": {
+    "sales": {
+      "non_positive_quantity_count": 0,
+      "negative_revenue_count": 0,
+      "invalid_dates_count": 0
+    },
+    "inventory": {
+      "negative_closing_stock_count": 0,
+      "negative_opening_stock_count": 0,
+      "negative_true_demand_count": 0
+    },
+    "orphan_products_in_sales": 0,
+    "orphan_products_in_inventory": 0
+  },
+  "time_series_continuity": {
+    "start_date": "2025-01-01",
+    "end_date": "2025-12-31",
+    "expected_days_span": 365,
+    "all_products_continuous": true,
+    "product_details": {
+      "PROD_001": {
+        "recorded_days": 365,
+        "expected_days": 365,
+        "missing_days": 0,
+        "is_continuous": true
+      },
+      "PROD_002": {
+        "recorded_days": 365,
+        "expected_days": 365,
+        "missing_days": 0,
+        "is_continuous": true
+      },
+      "PROD_003": {
+        "recorded_days": 365,
+        "expected_days": 365,
+        "missing_days": 0,
+        "is_continuous": true
+      },
+      "PROD_004": {
+        "recorded_days": 365,
+        "expected_days": 365,
+        "missing_days": 0,
+        "is_continuous": true
+      },
+      "PROD_005": {
+        "recorded_days": 365,
+        "expected_days": 365,
+        "missing_days": 0,
+        "is_continuous": true
+      },
+      "PROD_006": {
+        "recorded_days": 365,
+        "expected_days": 365,
+        "missing_days": 0,
+        "is_continuous": true
+      },
+      "PROD_007": {
+        "recorded_days": 365,
+        "expected_days": 365,
+        "missing_days": 0,
+        "is_continuous": true
+      },
+      "PROD_008": {
+        "recorded_days": 365,
+        "expected_days": 365,
+        "missing_days": 0,
+        "is_continuous": true
+      },
+      "PROD_009": {
+        "recorded_days": 365,
+        "expected_days": 365,
+        "missing_days": 0,
+        "is_continuous": true
+      },
+      "PROD_010": {
+        "recorded_days": 365,
+        "expected_days": 365,
+        "missing_days": 0,
+        "is_continuous": true
+      },
+      "PROD_011": {
+        "recorded_days": 365,
+        "expected_days": 365,
+        "missing_days": 0,
+        "is_continuous": true
+      },
+      "PROD_012": {
+        "recorded_days": 365,
+        "expected_days": 365,
+        "missing_days": 0,
+        "is_continuous": true
+      },
+      "PROD_013": {
+        "recorded_days": 365,
+        "expected_days": 365,
+        "missing_days": 0,
+        "is_continuous": true
+      },
+      "PROD_014": {
+        "recorded_days": 365,
+        "expected_days": 365,
+        "missing_days": 0,
+        "is_continuous": true
+      },
+      "PROD_015": {
+        "recorded_days": 365,
+        "expected_days": 365,
+        "missing_days": 0,
+        "is_continuous": true
+      },
+      "PROD_016": {
+        "recorded_days": 365,
+        "expected_days": 365,
+        "missing_days": 0,
+        "is_continuous": true
+      },
+      "PROD_017": {
+        "recorded_days": 365,
+        "expected_days": 365,
+        "missing_days": 0,
+        "is_continuous": true
+      },
+      "PROD_018": {
+        "recorded_days": 365,
+        "expected_days": 365,
+        "missing_days": 0,
+        "is_continuous": true
+      },
+      "PROD_019": {
+        "recorded_days": 365,
+        "expected_days": 365,
+        "missing_days": 0,
+        "is_continuous": true
+      },
+      "PROD_020": {
+        "recorded_days": 365,
+        "expected_days": 365,
+        "missing_days": 0,
+        "is_continuous": true
+      }
+    }
+  },
+  "outliers_summary": {
+    "sales_quantity": {
+      "q25": 4.0,
+      "median": 7.0,
+      "q75": 10.0,
+      "iqr": 6.0,
+      "upper_threshold": 19.0,
+      "outlier_count": 1089,
+      "outlier_percentage": 6.01
+    },
+    "daily_true_demand": {
+      "q25": 14.0,
+      "median": 24.0,
+      "q75": 30.0,
+      "iqr": 16.0,
+      "upper_threshold": 54.0,
+      "outlier_count": 14,
+      "outlier_percentage": 0.19
+    }
+  },
+  "overall_health_score": 100.0,
+  "status": "PASS",
+  "source_type": "PostgreSQL"
+}

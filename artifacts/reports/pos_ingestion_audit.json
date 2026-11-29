@@ -1,0 +1,14 @@
+{
+  "pos_total_sales_count": 8,
+  "pos_total_sales_units": 22,
+  "pos_total_sales_revenue": 4105.0,
+  "pos_total_returns_count": 4,
+  "pos_total_returns_units": 7,
+  "pos_total_returns_amount": 2550.0,
+  "movement_outbound_units": 22,
+  "movement_inbound_units": 7,
+  "sales_unit_discrepancy": 0,
+  "returns_unit_discrepancy": 0,
+  "is_perfectly_reconciled": true,
+  "reconciliation_timestamp": "2026-11-30T02:04:32.915085"
+}
