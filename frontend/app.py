@@ -1,5 +1,6 @@
 import streamlit as st
 import pandas as pd
+import json
 import sys
 import os
 
@@ -380,8 +381,11 @@ elif page == "Inventory Analytics":
     with col2:
         sim_path = Path("artifacts/reports/simulation_summary.json")
         if sim_path.exists():
-            sim_data = json.loads(sim_path.read_text(encoding="utf-8"))
-            st.plotly_chart(uc.plot_simulation_scenarios(sim_data), use_container_width=True)
+            try:
+                sim_data = json.loads(sim_path.read_text(encoding="utf-8"))
+                st.plotly_chart(uc.plot_simulation_scenarios(sim_data), use_container_width=True)
+            except Exception as e:
+                st.caption(f"Simulation summary note: {e}")
         elif not inv_df.empty:
             st.dataframe(inv_df.head(10), use_container_width=True)
 
@@ -1373,6 +1377,12 @@ elif page == "AI/ML Pipeline":
 
         with op_tab1:
             st.subheader("CEDA Agmarknet Wholesale Commodity Intelligence")
+            st.caption(
+                "🌐 **External Macro Market Integration Module (Phase 8):** "
+                "Demonstrates live external API communication with the Centre for Economic Data and Analysis (CEDA) "
+                "Agmarknet portal. Tracks wholesale mandi benchmark commodity prices (Wheat, Rice, etc.) and price "
+                "volatility indices as an external macroeconomic indicator for enterprise supply chain resilience."
+            )
             mkt_svc = None
             try:
                 from backend.services.market_intelligence_service import MarketIntelligenceService
