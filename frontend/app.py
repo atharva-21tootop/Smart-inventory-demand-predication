@@ -1368,52 +1368,13 @@ elif page == "AI/ML Pipeline":
     # AUXILIARY OPERATIONS & INTEGRATION EXPANDER
     # =========================================================================
     st.markdown("---")
-    with st.expander("🛠️ Enterprise Operations & Integration Center (CEDA Market Intel, POS Engine, DB Security)", expanded=False):
-        op_tab1, op_tab2, op_tab3 = st.tabs([
-            "CEDA Wholesale Market Intelligence",
+    with st.expander("🛠️ Enterprise Operations & Integration Center (POS Engine, DB Security)", expanded=False):
+        op_tab1, op_tab2 = st.tabs([
             "POS Transaction Ingestion Center",
             "Database Telemetry & Cryptographic Backups"
         ])
 
         with op_tab1:
-            st.subheader("CEDA Agmarknet Wholesale Commodity Intelligence")
-            st.caption(
-                "🌐 **External Macro Market Integration Module (Phase 8):** "
-                "Demonstrates live external API communication with the Centre for Economic Data and Analysis (CEDA) "
-                "Agmarknet portal. Tracks wholesale mandi benchmark commodity prices (Wheat, Rice, etc.) and price "
-                "volatility indices as an external macroeconomic indicator for enterprise supply chain resilience."
-            )
-            mkt_svc = None
-            try:
-                from backend.services.market_intelligence_service import MarketIntelligenceService
-                mkt_svc = MarketIntelligenceService()
-            except Exception as e:
-                st.warning(f"Market Intelligence Service notice: {e}")
-
-            if mkt_svc is not None:
-                col_sync1, col_sync2 = st.columns([1, 3])
-                if col_sync1.button("Sync Market Data", use_container_width=True):
-                    with st.spinner("Connecting to CEDA Agmarknet API..."):
-                        sync_res = mkt_svc.sync_market_data(limit=150)
-                        if sync_res["status"] == "SUCCESS":
-                            st.success(f"Synced {sync_res['records_retrieved']} records ({sync_res['records_inserted']} new).")
-                        else:
-                            st.error(f"Sync failed: {sync_res.get('error_message')}")
-
-                mkt_fresh = mkt_svc.get_data_freshness_status()
-                col_m1, col_m2, col_m3 = st.columns(3)
-                col_m1.metric("Market Records", f"{mkt_fresh['total_market_records']:,}")
-                col_m2.metric("Earliest Date", str(mkt_fresh['earliest_market_date']))
-                col_m3.metric("Latest Date", str(mkt_fresh['latest_market_date']))
-
-                mkt_df = mkt_svc.get_market_prices_df()
-                if not mkt_df.empty:
-                    st.dataframe(mkt_df.tail(100), use_container_width=True)
-                    vol_metrics = mkt_svc.get_price_volatility_metrics()
-                    if vol_metrics:
-                        st.dataframe(pd.DataFrame(vol_metrics), use_container_width=True)
-
-        with op_tab2:
             st.subheader("POS & Sales Transaction Ingestion Center")
             from backend.services.pos_ingestion_service import POSIngestionService
             pos_svc = POSIngestionService()
@@ -1434,7 +1395,7 @@ elif page == "AI/ML Pipeline":
             col_r3.metric("POS Returns Units", f"{recon_res['pos_total_returns_units']:,}")
             col_r4.metric("Reconciled?", "PERFECT" if recon_res['is_perfectly_reconciled'] else "DISCREPANCY")
 
-        with op_tab3:
+        with op_tab2:
             st.subheader("Database Engineering & Application Security Center")
             from database.health import check_database_health
             from database.pool import get_global_pool
